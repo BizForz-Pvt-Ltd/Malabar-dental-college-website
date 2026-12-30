@@ -2,6 +2,11 @@
 <html lang="en-US" class="no-js">
   <!-- Mirrored from max-themes.net/demos/kingster/kingster/404.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 09 Mar 2022 06:34:41 GMT -->
   <head>
+<script>
+if (location.pathname.startsWith('/research/')) {
+  fetch('/research/index.html').then(function(response) { if (!response.ok) throw Error('Research page unavailable'); return response.text(); }).then(function(html) { document.open(); document.write(html); document.close(); });
+}
+</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="shortcut icon" href="/upload/favicon.ico" type="image/x-icon" />
@@ -279,16 +284,15 @@
                       </li>
                     </ul>
                   </li>
-                  <li class="menu-item menu-item-has-children">
+                  <li class="menu-item kingster-normal-menu"><a href="/research">Research</a></li>
+<li class="menu-item menu-item-has-children">
                     <a>Activities</a>
                     <ul class="sub-menu">
                       <li class="menu-item">
                         <a href="mdrc-gallery.html">Gallery</a>
                       </li>
                       <li class="menu-item"><a href="clubs.html">Clubs</a></li>
-                      <li class="menu-item">
-                        <a href="research.html">Research</a>
-                      </li>
+
                       <li class="menu-item">
                         <a href="mdcrc-scholarship.html">Scholarships</a>
                       </li>
@@ -683,14 +687,16 @@
                                             <li class="menu-item" data-size="60"><a href="apply-to-kingster.html">Apply To MDCRC</a></li>
                                             <li class="menu-item" data-size="60"><a href="campus-tour.html">Campus Tour</a></li>
                                             <li class="menu-item" data-size="60"><a href="mdcrc-scholarship.html">Scholarships</a></li>
-                                            <li class="menu-item" data-size="60"><a>Activities</a></li>
+                                            <li class="menu-item kingster-normal-menu"><a href="/research">Research</a></li>
+<li class="menu-item" data-size="60"><a>Activities</a></li>
                                             <li class="menu-item" data-size="60"><a href="give-to-kingster.html">Give To Kingster</a></li>
                                             <li class="menu-item" data-size="60"><a href="alumni.html">Alumni</a></li>
                                             <li class="menu-item" data-size="60"><a href="event-calendar.html">Event Calendar</a></li></b>
                                         </ul>
                                     </li> -->
 
-                    <li class="menu-item kingster-normal-menu">
+                    <li class="menu-item kingster-normal-menu"><a href="/research">Research</a></li>
+<li class="menu-item kingster-normal-menu">
                       <a>Activities</a>
                       <ul class="sub-menu">
                         <b>
@@ -700,9 +706,7 @@
                           <li class="menu-item" data-size="60">
                             <a href="clubs.html">Clubs</a>
                           </li>
-                          <li class="menu-item" data-size="60">
-                            <a href="research.html">Research</a>
-                          </li>
+
                           <li class="menu-item" data-size="60">
                             <a href="mdcrc-scholarship.html">Scholarships</a>
                           </li>
