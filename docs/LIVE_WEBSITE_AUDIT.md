@@ -47,3 +47,7 @@ No real user account was impersonated. No test email was sent. No test submissio
 ## Remaining historical links
 
 The full repository retains older, unlinked theme/demo pages. Their original links to `apply-to-kingster.html`, `give-to-kingster.html`, `director.html`, `ncc-nss.html` and `newsletters.html` have no target in the repository. These are not destinations in the current 73-route primary navigation. No college content or archival page was deleted to conceal those files. Dynamic Research detail URLs on GitHub Pages retain the documented HTTP-404 fallback limitation, although the application can render them; proper HTTP rewrites require different hosting.
+
+## Login error follow-up
+
+The shared Connect password endpoint returns the same generic credential error for an unknown email and an incorrect password. The portal now presents a readable credential-check message instead of the raw DRF `non_field_errors` key, offers the existing Connect password-recovery link, and distinguishes a connection failure. Passwords are still cleared after failed authentication; the form remains protected and retry remains available. No account is created or access requirement relaxed. Portal JavaScript is now versioned by its content hash in generated shells so clients receive the updated UI. `tests/research-login-errors.browser.mjs` checks a real invalid-credential response, recovery link, protected form, retry state and mobile layout without sending recovery email.

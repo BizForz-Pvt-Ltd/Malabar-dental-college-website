@@ -81,7 +81,7 @@ async function requireMember() {
 function loginGate(message = "") {
   frame(
     titles["submit-idea"],
-    `<section class="research-auth-card" aria-label="MDC Connect login"><span class="research-auth-icon">${icon("lock")}</span><p class="research-eyebrow">MDC CONNECT MEMBERS</p><h2>Sign in to share your idea</h2><p>Use your existing MDC Connect account. We’ll verify your college membership before opening the research idea form.</p><form id="research-member-login"><div class="research-field"><label for="connect-email">MDC Connect email</label><input id="connect-email" name="username" type="email" autocomplete="username" placeholder="Your MDC Connect email address" required></div><div class="research-field"><label for="connect-password">Password</label><div class="research-password-wrap"><input id="connect-password" name="password" type="password" autocomplete="current-password" required><button type="button" id="research-password-toggle" aria-controls="connect-password" aria-pressed="false">Show</button></div></div><p id="research-login-message" class="research-help" role="alert">${esc(message)}</p><button class="research-button" id="research-login-submit" type="submit">Sign in with MDC Connect <span aria-hidden="true">→</span></button></form><p class="research-auth-footnote">Access is available only to active, verified MDC Connect members of this college.</p><a class="research-auth-back" href="/research/">← Back to Research Portal</a></section>`,
+    `<section class="research-auth-card" aria-label="MDC Connect login"><span class="research-auth-icon">${icon("lock")}</span><p class="research-eyebrow">MDC CONNECT MEMBERS</p><h2>Sign in to share your idea</h2><p>Use your existing MDC Connect account. We’ll verify your college membership before opening the research idea form.</p><form id="research-member-login"><div class="research-field"><label for="connect-email">MDC Connect email</label><input id="connect-email" name="username" type="email" autocomplete="username" placeholder="Your MDC Connect email address" required></div><div class="research-field"><label for="connect-password">Password</label><div class="research-password-wrap"><input id="connect-password" name="password" type="password" autocomplete="current-password" required><button type="button" id="research-password-toggle" aria-controls="connect-password" aria-pressed="false">Show</button></div></div><p class="research-help"><a href="https://www.mdcconnect.in/forgot-password" target="_blank" rel="noopener noreferrer">Forgot password?</a></p><p id="research-login-message" class="research-help" role="alert">${esc(message)}</p><button class="research-button" id="research-login-submit" type="submit">Sign in with MDC Connect <span aria-hidden="true">→</span></button></form><p class="research-auth-footnote">Access is available only to active, verified MDC Connect members of this college.</p><a class="research-auth-back" href="/research/">← Back to Research Portal</a></section>`,
   );
   document.querySelector("#research-password-toggle").onclick = (event) => {
     const input = document.querySelector("#connect-password");
@@ -119,7 +119,12 @@ function loginGate(message = "") {
         },
       );
       const login = await response.json();
-      if (!response.ok || !login.status || !login.token) throw login;
+      if (!response.ok || !login.status || !login.token) {
+        if ([400, 401].includes(response.status)) {
+          throw { detail: "Unable to sign in. Check your MDC Connect email and password, or use Forgot password." };
+        }
+        throw login;
+      }
       memberSession = {
         token: login.token,
         expiresAt: Math.min(
@@ -137,10 +142,9 @@ function loginGate(message = "") {
     } catch (error) {
       clearMemberSession();
       notice.className = "research-error";
-      notice.textContent =
-        error.message ||
-        errorText(error) ||
-        "Unable to sign in. Check your MDC Connect credentials.";
+      notice.textContent = error instanceof Error
+        ? "Unable to reach MDC Connect. Check your connection and try again."
+        : error.message || errorText(error) || "Unable to sign in. Check your MDC Connect credentials.";
       form.elements.password.value = "";
       button.disabled = false;
       button.innerHTML =
