@@ -30,3 +30,7 @@ The updated suite passes **39 backend regression tests**. Added cases cover anon
 A read-only browser check verified the login gate, wrong-password errors, real Connect password login, verified form display, read-only account email, server revalidation on reload, same-account draft restoration, sign-out, and a 390px mobile layout without horizontal overflow or browser errors. No research ideas were submitted during this browser check. The running local preview database and private files were backed up and restored during the API restart.
 
 Release verification adds a 40th backend case: another organisation is rejected even when using its own registered portal. This enforces the explicit MDC-only submission requirement.
+
+## Production branch conflict resolution
+
+Resolved the `main` / `gh-pages` conflicts for PR #143 in the BizForz production repository. Verified exact preservation outside Research navigation for 181 production pages; all replaced menu subtrees are under 1 KB. Three navigation regression tests and JavaScript module syntax checks pass. All seven Research shells rebuild against the current production header/footer. Live research API endpoints still returned HTTP 404 during this check, so live submission/login verification remains blocked on backend deployment.

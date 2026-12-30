@@ -51,32 +51,55 @@
       type="text/css"
       media="all"
     />
-    <style>
+<style>
       .grid-container {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        grid-gap: 0px;
+        grid-template-columns: repeat(5, 1fr);
+        grid-gap: 15px;
       }
 
-      /* Ensure each news item is centered in its column */
       .gdlr-core-blog-item {
         display: flex;
         justify-content: center;
       }
 
-      /* CSS to style the images with max height and cover */
-      .image_urls {
-        max-height: 450px;
-        object-fit: cover;
+      /* IMPROVED: Dynamic image container for all image types */
+      .image-container {
+        width: 100%;
+        aspect-ratio: 4/3; /* Changed from 16/9 to 4/3 for better portrait support */
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fa;
+        position: relative;
       }
 
-      /* Media query for smaller screen sizes to adjust image height */
-      @media (max-width: 768px) {
-        .image_urls {
-          max-height: 450px;
-          max-width: 450px !important;
+      .image_urls {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center; /* Ensure focus is on center of image */
+        transition: transform 0.3s ease;
+      }
+
+      /* Special handling for portrait/long images */
+      .image-container.portrait .image_urls {
+        object-fit: contain; /* Show full image for portraits */
+        background: #f8f9fa; /* Add background for contained images */
+      }
+
+      .gdlr-core-item-list:hover .image_urls {
+        transform: scale(1.05);
+      }
+
+      /* Fallback for older browsers */
+      @supports not (aspect-ratio: 4/3) {
+        .image-container {
+          height: 200px;
         }
       }
+
       .loading-animation {
         border: 4px solid #f3f3f3;
         border-top: 4px solid #3db166;
@@ -95,30 +118,31 @@
           transform: rotate(360deg);
         }
       }
+
       .floating-button {
         position: fixed;
         bottom: 30px;
         right: 30px;
-        background-color: #182847; /* WhatsApp green */
+        background-color: #182847; 
         color: #fff;
-        width: 70px; /* Set width and height to the same value for a perfect circle */
+        width: 70px; 
         height: 70px;
-        border-radius: 50%; /* Make the button round */
+        border-radius: 50%; 
         cursor: pointer;
         text-decoration: none;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 24px; /* Adjust the font size for larger text */
+        font-size: 24px;
         box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-        z-index: 9999; /* Set a high z-index to appear above other content */
+        z-index: 9999;
       }
 
-      /* Style for WhatsApp logo */
       .whatsapp-logo {
-        width: 36px; /* Adjust the logo size */
-        height: 36px; /* Adjust the logo size */
+        width: 36px; 
+        height: 36px; 
       }
+  
       .notification-list {
         display: inline-block;
         max-height: 20px;
@@ -126,15 +150,307 @@
         position: relative;
         max-height: 20px;
       }
+      
       ul.notification-list {
         margin-bottom: 0px !important;
       }
+      
       @keyframes marquee-up {
         0% {
           transform: translateY(0);
         }
         100% {
           transform: translateY(-100%);
+        }
+      }
+
+      /* Updated for 20 cards */
+      #newsContainer {
+        display: grid !important;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 15px !important;
+        max-width: 1400px;
+        margin: 20px auto !important;
+        padding: 0 15px !important;
+        box-sizing: border-box;
+        width: 100%;
+      }
+
+      /* ===== CARD CONTAINER ===== */
+      .gdlr-core-item-list {
+        background: #fff;
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s ease;
+        height: 100%;
+        margin-bottom: 0 !important;
+        border: 1px solid #f0f0f0;
+        width: 100% !important;
+      }
+
+      .gdlr-core-item-list:hover {
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        transform: translateY(-2px);
+      }
+
+      /* ===== IMAGE CONTAINER ===== */
+      .gdlr-core-blog-thumbnail {
+        width: 100% !important;
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .gdlr-core-blog-thumbnail a {
+        display: block !important;
+        width: 100% !important;
+        text-decoration: none !important;
+      }
+
+      /* Remove all spacing and ensure full width */
+      .gdlr-core-item-list,
+      .gdlr-core-item-mgb,
+      .gdlr-core-blog-modern,
+      .gdlr-core-blog-modern-inner,
+      .gdlr-core-blog-thumbnail,
+      .gdlr-core-blog-modern-content {
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        width: 100% !important;
+      }
+
+      /* Ensure the parent containers don't limit width */
+      .gdlr-core-pbf-element,
+      .gdlr-core-pbf-section-container,
+      .gdlr-core-pbf-section {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      /* Fix the grid item alignment */
+      .gdlr-core-column-30 {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      /* Make sure the blog modern inner fills the space */
+      .gdlr-core-blog-modern-inner {
+        width: 100% !important;
+        height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+
+      /* ===== CONTENT ===== */
+      .gdlr-core-blog-modern-content {
+        padding: 12px 10px !important; /* Increased padding for better spacing */
+        text-align: center;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 80px; /* Increased min-height */
+        width: 100% !important;
+      }
+
+      .gdlr-core-blog-title {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .gdlr-core-blog-title a {
+        font-size: 14px !important;
+        font-weight: 600;
+        color: #182847;
+        text-decoration: none;
+        line-height: 1.3 !important; /* Improved line height */
+        margin: 0 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 3; /* Allow 3 lines for better readability */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        width: 100% !important;
+      }
+
+      .gdlr-core-blog-info-wrapper {
+        margin: 6px 0 0 0 !important; /* Increased margin */
+        font-size: 12px !important; /* Slightly larger for readability */
+        color: #666;
+        line-height: 1.3;
+        width: 100% !important;
+      }
+
+      /* ===== RESPONSIVE DESIGN ===== */
+      
+      /* Large Desktop */
+      @media (min-width: 1400px) {
+        #newsContainer {
+          grid-template-columns: repeat(5, 1fr);
+          gap: 18px !important;
+        }
+      }
+
+      /* Standard Desktop */
+      @media (max-width: 1399px) {
+        #newsContainer {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 15px !important;
+        }
+        
+        .gdlr-core-blog-title a {
+          font-size: 14px !important;
+          -webkit-line-clamp: 3;
+        }
+      }
+
+      /* Tablet */
+      @media (max-width: 1024px) {
+        #newsContainer {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px !important;
+          padding: 0 12px !important;
+        }
+        
+        .gdlr-core-blog-title a {
+          font-size: 13px !important;
+          -webkit-line-clamp: 3;
+        }
+        
+        .gdlr-core-blog-modern-content {
+          padding: 10px 8px !important;
+          min-height: 75px;
+        }
+        
+        .image-container {
+          aspect-ratio: 4/3;
+        }
+      }
+
+      /* Small Tablet */
+      @media (max-width: 768px) {
+        #newsContainer {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px !important;
+          margin: 15px auto !important;
+          padding: 0 10px !important;
+        }
+        
+        .gdlr-core-blog-title a {
+          font-size: 14px !important;
+          -webkit-line-clamp: 3;
+        }
+        
+        .gdlr-core-blog-modern-content {
+          padding: 12px 10px !important;
+          min-height: 80px;
+        }
+        
+        .gdlr-core-blog-info-wrapper {
+          font-size: 12px !important;
+        }
+        
+        .image-container {
+          aspect-ratio: 4/3;
+        }
+      }
+
+      /* Mobile */
+      @media (max-width: 480px) {
+        #newsContainer {
+          grid-template-columns: 1fr;
+          gap: 12px !important;
+          margin: 15px auto !important;
+          padding: 0 10px !important;
+        }
+        
+        .gdlr-core-blog-title a {
+          font-size: 15px !important;
+          -webkit-line-clamp: 3;
+        }
+        
+        .gdlr-core-blog-modern-content {
+          padding: 14px 12px !important;
+          min-height: 85px;
+        }
+        
+        .gdlr-core-blog-info-wrapper {
+          font-size: 13px !important;
+        }
+        
+        .image-container {
+          aspect-ratio: 4/3;
+        }
+      }
+
+      /* Pagination */
+      .pagination {
+        display: flex;
+        justify-content: center;
+        margin: 30px 0 20px 0;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .pagination button {
+        margin: 0;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        background-color: #fff;
+        cursor: pointer;
+        border-radius: 6px;
+        font-size: 14px;
+        min-width: 40px;
+        transition: all 0.3s ease;
+        font-weight: 500;
+      }
+
+      .pagination button.active {
+        background-color: #182847;
+        color: white;
+        border-color: #182847;
+        transform: scale(1.05);
+      }
+
+      .pagination button:hover:not(.active):not(:disabled) {
+        background-color: #f8f9fa;
+        border-color: #3db166;
+        color: #3db166;
+      }
+
+      .pagination button:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+        transform: none;
+      }
+
+      .pagination span {
+        padding: 8px 6px;
+        color: #666;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+      }
+
+      /* Smart image detection for different aspect ratios */
+      @media (max-width: 1024px) {
+        .image-container {
+          aspect-ratio: 3/2; /* Slightly wider on tablets */
+        }
+      }
+
+      @media (max-width: 768px) {
+        .image-container {
+          aspect-ratio: 4/3; /* Back to 4/3 on mobile */
         }
       }
     </style>
@@ -150,699 +466,987 @@
   <body
     class="home page-template-default page page-id-2039 gdlr-core-body woocommerce-no-js tribe-no-js kingster-body kingster-body-front kingster-full kingster-with-sticky-navigation kingster-blockquote-style-1 gdlr-core-link-to-lightbox"
   >
-    <div class="kingster-mobile-header-wrap">
+  <div class="kingster-mobile-header-wrap">
+    <div
+      class="kingster-mobile-header kingster-header-background kingster-style-slide kingster-sticky-mobile-navigation"
+      id="kingster-mobile-header"
+    >
       <div
-        class="kingster-mobile-header kingster-header-background kingster-style-slide kingster-sticky-mobile-navigation"
-        id="kingster-mobile-header"
+        class="kingster-mobile-header-container kingster-container clearfix"
       >
-        <div
-          class="kingster-mobile-header-container kingster-container clearfix"
-        >
-          <div class="kingster-logo kingster-item-pdlr">
-            <div class="kingster-logo-inner">
-              <a class="" href="index.html"
-                ><img src="upload/logo.png" alt=""
-              /></a>
-            </div>
+        <div class="kingster-logo kingster-item-pdlr">
+          <div class="kingster-logo-inner">
+            <a class="" href="index.html"
+              ><img src="upload/logo.png" alt=""
+            /></a>
           </div>
+        </div>
           <div class="kingster-mobile-menu-right">
+            <div
+              class="kingster-main-menu-search"
+              id="kingster-mobile-top-search">
+              <i class="fa fa-search"></i>
+            </div>
+            <div class="kingster-top-search-wrap">
+              <div class="kingster-top-search-close"></div>
+              <div class="kingster-top-search-row">
+                <div class="kingster-top-search-cell">
+                  <form role="search" method="get" class="search-form" action="search.html">
+                    <input
+                    type="text"
+                    class="search-field kingster-title-font"
+                    placeholder="Search..."
+                    value=""
+                    name="q"
+                  />
+                  <div class="kingster-top-search-submit">
+                      <i class="fa fa-search"></i>
+                    </div>
+                    <input type="submit" class="search-submit" value="Search" />
+                    <div class="kingster-top-search-close">
+                      <i class="icon_close"></i>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
             <div class="kingster-mobile-menu">
               <a
-                class="kingster-mm-menu-button kingster-mobile-menu-button kingster-mobile-button-hamburger"
-                href="#kingster-mobile-menu"
-                ><span></span
-              ></a>
-              <div
-                class="kingster-mm-menu-wrap kingster-navigation-font"
-                id="kingster-mobile-menu"
-                data-slide="right"
-              >
-                <ul id="menu-main-navigation" class="m-menu">
-                  <li class="menu-item menu-item-home">
-                    <a href="index.html">Home</a>
-                  </li>
-                  <li class="menu-item">
-                    <a href="about-us.html">About Us</a>
-                  </li>
-                  <li class="menu-item menu-item-has-children">
-                    <a>Academics</a>
-                    <ul class="sub-menu">
-                      <li class="menu-item menu-item-has-children">
-                        <a>Courses</a>
-                        <ul class="sub-menu">
-                          <li class="menu-item menu-item-has-children">
-                            <a>UG & PG</a>
-                            <ul>
-                              <li class="menu-item">
-                                <a href="bachelor-of-dental-surgery.html"
-                                  >BDS (Bachelor Dental Surgery)</a
-                                >
-                              </li>
-                              <li class="menu-item">
-                                <a href="master-of-dental-surgery.html"
-                                  >MDS (Master Dental Surgery)</a
-                                >
-                              </li>
-                            </ul>
+              class="kingster-mm-menu-button kingster-mobile-menu-button kingster-mobile-button-hamburger"
+              href="#kingster-mobile-menu"
+              ><span></span
+            ></a>
+            <div
+              class="kingster-mm-menu-wrap kingster-navigation-font"
+              id="kingster-mobile-menu"
+              data-slide="right"
+            >
+              <ul id="menu-main-navigation" class="m-menu">
+                <li class="menu-item menu-item-has-children">
+                  <a>About HEI</a>
+                  <ul class="sub-menu">
+                    <li class="menu-item">
+                      <a href="/about-us.html">About Us: Overview</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="act-and-statutes-or-moa.html"
+                        >Act and Statutes or MOA</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="institutional-development-plan.html">
+                        Institutional Development Plan</a>
+                    </li>
+                    <li class="menu-item menu-item-has-children">
+                      <a class="sf-with-ul-pre">
+                        Accreditation/Ranking Status
+                      </a>
+                      <ul class="sub-menu">
+                          <li class="menu-item">
+                            <a href="naac.html">NAAC</a>
                           </li>
-                          <li class="menu-item menu-item-has-children">
-                            <a>Diploma</a>
-                            <ul>
-                              <li class="menu-item">
-                                <a href="dora.html"
-                                  >Dental Operating Room Assistant (DORA)</a
-                                >
-                              </li>
-                              <li class="menu-item">
-                                <a href="dental-mechanic.html"
-                                  >dental mechanic (DM)</a
-                                >
-                              </li>
-                            </ul>
+                          <li class="menu-item">
+                            <a href="NAAC_Files/NIRF/NIRF_2026.pdf" target="_blank">NIRF 2026</a>
+                          </li>
+                          <li class="menu-item">
+                            <a href="NAAC_Files/NIRF/NIRF_2025.pdf" target="_blank">NIRF 2025</a>
+                          </li>
+                          <li class="menu-item">
+                            <a href="NAAC_Files/NIRF/NIRF_2023.pdf" target="_blank">NIRF 2023</a>
+                          </li>
+                          <li class="menu-item">
+                            <a href="NAAC_Files/NIRF/NIRF_2022.pdf" target="_blank">NIRF 2022</a>
                           </li>
                         </ul>
+                    </li>
+                    <li class="menu-item">
+                      <a href="recognition-approval.html">
+                        Recognition/Approval
+                      </a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="NAAC_Files/aqar2023-2024.pdf" target="_blank">Annual Reports</a>
+                    </li>
+                    <!-- <li class="menu-item">
+                      <a href="audited-accounts.html">Audited Accounts</a>
+                    </li> -->
+                  </ul>
+                </li>
+                <li class="menu-item menu-item-has-children">
+                  <a>Administration</a>
+                  <ul class="sub-menu">
+                    <li class="menu-item">
+                      <a href="/about-us.html#board-of-directors"
+                        >Board of Management
+                      </a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="/about-us.html#principal-message">Principal</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="finance-officer.html">Finance Officer</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="internal-complaint-committee.html"
+                        >Internal Complaint Committee
+                      </a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="academic-leadership.html">
+                        Academic Leadership
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="menu-item menu-item-has-children">
+                  <a>Academics</a>
+                  <ul class="sub-menu">
+                    <li class="menu-item menu-item-has-children">
+                      <a>Academic Programs</a>
+                      <ul class="sub-menu">
+                        <li class="menu-item menu-item-has-children">
+                          <a>UG & PG</a>
+                          <ul>
+                            <li class="menu-item">
+                              <a href="bachelor-of-dental-surgery.html">
+                                BDS(Bachelor Dental Surgery)
+                              </a>
+                            </li>
+                            <li class="menu-item">
+                              <a href="master-of-dental-surgery.html">
+                                MDS(Master Dental Surgery)
+                              </a>
+                            </li>
+                          </ul>
+                        </li>
+                        <li class="menu-item menu-item-has-children">
+                          <a>Diploma</a>
+                          <ul>
+                            <li class="menu-item">
+                              <a href="dora.html">
+                                Dental Operating <br/> Room Assistant (DORA)
+                              </a>
+                            </li>
+                            <li class="menu-item">
+                              <a href="dental-mechanic.html">
+                                Dental Mechanic (DM)
+                              </a>
+                            </li>
+                             <li class="menu-item">
+                              <a href="dental-hygienist.html">
+                                Dental Hygienist (DH)
+                              </a>
+                            </li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+                    <li class="menu-item">
+                      <a
+                        href="/assets/MDCRC 2024 ACADEMIC CALENDER.pdf"
+                        target="_blank">
+                        Academic Calendar
+                      </a>
+                    </li>
+                    <li class="menu-item menu-item-has-children">
+                      <a class="sf-with-ul-pre">Departments</a>
+                      <ul class="sub-menu">
+                        <li class="menu-item menu-item-has-children">
+                          <a class="sf-with-ul-pre">Basic Science Departments</a>
+                          <ul class="sub-menu">
+                            <li class="menu-item">
+                              <a href="anatomy.html">Anatomy</a>
+                            </li>
+                            <li class="menu-item">
+                              <a href="physiology.html">Physiology</a>
+                            </li>
+                            <li class="menu-item">
+                              <a href="biochemistry.html">Biochemistry</a>
+                            </li>
+                            <li class="menu-item">
+                              <a href="general-pathology.html"
+                                >General Pathology</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="general-microbiology.html"
+                                >General Microbiology</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="pharmacology.html">Pharmacology</a>
+                            </li>
+                            <li class="menu-item">
+                              <a href="general-medicine.html"
+                                >General Medicine</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="general-surgery.html"
+                                >General Surgery</a
+                              >
+                            </li>
+                          </ul>
+                        </li>
+                        <li class="menu-item menu-item-has-children">
+                          <a class="sf-with-ul-pre">Dental Departments</a>
+                          <ul class="sub-menu">
+                            <li class="menu-item">
+                              <a href="oral-pathology.html"
+                                >Oral Pathology and Microbiology</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="public-health.html"
+                                >Public Health Dentistry</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="periodontology.html">Periodontology</a>
+                            </li>
+                            <li class="menu-item">
+                              <a href="oral-medicine-and-radiology.html"
+                                >Oral Medicine and Radiology</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="orthodontics.html"
+                                >Orthodontics & Dentofacial Orthopaedics</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="oral-and-maxilofacial-surgery.html"
+                                >Oral & Maxillofacial Surgery</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a
+                                href="conservative-dentistry-&-edodontics.html"
+                                >Conservative Dentistry & Endodontics</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="prosthodontic.html"
+                                >Prosthodontics & Crown and Bridge</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="pedodontics.html"
+                                >Pedodontics & Preventive Dentistry</a
+                              >
+                            </li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+                    <li class="menu-item">
+                      <a href="naac.html#quick-links-section"
+                        >Internal Quality Assurance Cell (IQAC)</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="library.html">Library</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="academic-collaborations.html"
+                        >Academic Collaborations</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="feedbacks.html">Feedbacks</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="journals.html">Journals</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="admission.html">Admission</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="code-of-conduct.html">Code of Conduct</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="facilities.html">Facilities</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="awards.html">Awards</a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="menu-item menu-item-has-children">
+                  <a>Admission & Fee</a>
+                  <ul class="sub-menu">
+                    <li class="menu-item">
+                      <a href="prospectus.html">Prospectus</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="dept-of-admission.html"
+                        >Department of Admission</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="admission.html"
+                        >Admission Process And Guidelines</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li class="menu-item kingster-normal-menu"><a href="/research">Research</a></li>
+                <li class="menu-item menu-item-has-children">
+                  <a>Student Life</a>
+                  <ul class="sub-menu">
+                    <li class="menu-item">
+                        <a href="sports-facilities.html">Sports Facilities</a>
                       </li>
                       <li class="menu-item">
-                        <a href="library.html">Library</a>
+                        <a href="clubs.html">Clubs</a>
                       </li>
-                      <li class="menu-item">
-                        <a href="feedbacks.html">Feedbacks</a>
-                      </li>
-                      <li class="menu-item">
-                        <a href="journals.html">Journals</a>
-                      </li>
-                      <li class="menu-item">
-                        <a href="admission.html">Admission</a>
-                      </li>
-                      <li class="menu-item">
-                        <a href="code-of-conduct.html">Code of Conduct</a>
-                      </li>
-                      <li class="menu-item">
-                        <a href="facilities.html">Facilities</a>
-                      </li>
-                      <li class="menu-item">
-                        <a href="awards.html">Awards</a>
-                      </li>
-                    </ul>
-                  </li>
-                  <li class="menu-item menu-item-has-children">
-                    <a>Departments</a>
-                    <ul class="sub-menu">
-                      <li class="menu-item menu-item-has-children">
-                        <a>Basic Science Departments</a>
-                        <ul class="sub-menu">
-                          <li class="menu-item">
-                            <a href="anatomy.html">Anatomy</a>
-                          </li>
-                          <li class="menu-item">
-                            <a href="physiology.html">Physiology</a>
-                          </li>
-                          <li class="menu-item">
-                            <a href="biochemistry.html">Biochemistry</a>
-                          </li>
-                          <li class="menu-item">
-                            <a href="general-pathology.html"
-                              >General Pathology</a
-                            >
-                          </li>
-                          <li class="menu-item">
-                            <a href="general-microbiology.html"
-                              >General Microbiology</a
-                            >
-                          </li>
-                          <li class="menu-item">
-                            <a href="pharmacology.html">Pharmacology</a>
-                          </li>
-                          <li class="menu-item">
-                            <a href="general-medicine.html">General Medicine</a>
-                          </li>
-                          <li class="menu-item">
-                            <a href="general-surgery.html">General Surgery</a>
-                          </li>
-                        </ul>
-                      </li>
-                      <li class="menu-item menu-item-has-children">
-                        <a>Dental Departments</a>
-                        <ul class="sub-menu">
-                          <li class="menu-item">
-                            <a href="oral-pathology.html"
-                              >Oral Pathology and Microbiology</a
-                            >
-                          </li>
-                          <li class="menu-item">
-                            <a href="public-health.html"
-                              >Public Health Dentistry</a
-                            >
-                          </li>
-                          <li class="menu-item">
-                            <a href="periodontology.html">Periodontology</a>
-                          </li>
-                          <li class="menu-item">
-                            <a href="oral-medicine-and-radiology.html"
-                              >Oral Medicine and Radiology</a
-                            >
-                          </li>
-                          <li class="menu-item">
-                            <a href="orthodontics.html"
-                              >Orthodontics & Dentofacial Orthopaedics</a
-                            >
-                          </li>
-                          <li class="menu-item">
-                            <a href="oral-and-maxilofacial-surgery.html"
-                              >Oral and Maxillofacial Surgery</a
-                            >
-                          </li>
-                          <li class="menu-item">
-                            <a href="conservative-dentistry-&-edodontics.html"
-                              >Conservative Dentistry & Endodontics</a
-                            >
-                          </li>
-                          <li class="menu-item">
-                            <a href="prosthodontic.html"
-                              >Prosthodontics & Crown and Bridge</a
-                            >
-                          </li>
-                          <li class="menu-item">
-                            <a href="pedodontics.html"
-                              >Pedodontics & Preventive Dentistry</a
-                            >
-                          </li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </li>
-                  <li class="menu-item kingster-normal-menu"><a href="/research">Research</a></li>
-<li
-                    class="menu-item menu-item-has-children current-menu-item"
-                  >
-                    <a>Activities</a>
-                    <ul class="sub-menu">
-                      <li class="menu-item">
-                        <a href="mdrc-gallery.html">Gallery</a>
-                      </li>
-                      <li class="menu-item"><a href="clubs.html">Clubs</a></li>
-
                       <li class="menu-item">
                         <a href="mdcrc-scholarship.html">Scholarships</a>
                       </li>
                       <li class="menu-item">
-                        <a href="satelite-clinic.html">Satellite Clinic</a>
+                        <a href="nss-activities.html">NSS</a>
                       </li>
                       <li class="menu-item">
-                        <a href="alumni.html">Alumni </a>
+                        <a href="hostel-details.html">Hostel Details</a>
                       </li>
                       <li class="menu-item">
                         <a href="students-union.html">Students Union</a>
                       </li>
-                      <li class="menu-item">
-                        <a href="women-cell.html">Womens Cell</a>
-                      </li>
-                      <li class="menu-item">
-                        <a href="news-page.html">MDC News</a>
-                      </li>
-                    </ul>
-                  </li>
-                  <li class="menu-item menu-item-has-children">
-                    <a>Accreditations</a>
-                    <ul class="sub-menu">
-                      <li class="menu-item"><a href="naac.html">NAAC</a></li>
-                      <li class="menu-item">
-                        <a href="NAAC_Files/NIRF/NIRF_2023.pdf" target="_blank"
-                          >NIRF 2023</a
-                        >
-                      </li>
-                      <li class="menu-item">
-                        <a href="NAAC_Files/NIRF/NIRF_2022.pdf" target="_blank"
-                          >NIRF 2022</a
-                        >
-                      </li>
-                      <li class="menu-item">
-                        <a href="/AQAR 2021-2022.pdf" target="_blank"
-                          >AQAR 2021-22</a
-                        >
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
+                    <li class="menu-item">
+                      <a href="placement-cell-and-activities.html"
+                        >Placement Cell and Activities</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="index.html#grievance-redressal-cell"
+                        >Student Grievance Redressal Committee (SGRC)</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="health-facilities.html">Health Facilities</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="internal-complaint-committee.html"
+                        >Internal Complaint Committee</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="women-cell.html">Women Cell</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="index.html#grievance-redressal-cell">Anti-Ragging Cell</a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="menu-item menu-item-has-children">
+                  <a>Alumni</a>
+                  <ul class="sub-menu">
+                    <li class="menu-item">
+                      <a href="alumni.html">Alumni Association</a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="menu-item current-menu-item menu-item-has-children kingster-normal-menu">
+                  <a>Information Corner</a>
+                  <ul class="sub-menu">
+                    <li class="menu-item">
+                      <a href="circulars-and-notices.html"
+                        >Circulars and Notices</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="mass-media.html"
+                        >MDC in Mass Media</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="announcements.html">Announcements</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="/index.html#newsletterColumn">Newsletters</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="satelite-clinic.html">Satellite Clinic</a>
+                    </li>
+                     <li class="menu-item">
+                      <a href="news-page.html"
+                        >News & Achievements</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="events.html"
+                        >Recent Events</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="careers.html">Job Openings</a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="menu-item">
+                  <a href="mdrc-gallery.html">Gallery</a>
+                </li>
+                <li class="menu-item">
+                  <a href="contact-us.html">Contact Us</a>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <div class="kingster-body-outer-wrapper">
-      <div class="kingster-body-wrapper clearfix kingster-with-frame">
-        <div class="kingster-top-bar">
-          <div class="kingster-top-bar-background"></div>
-          <div class="kingster-top-bar-container kingster-container">
-            <div class="kingster-top-bar-container-inner clearfix">
-              <div class="kingster-top-bar-left kingster-item-pdlr">
-                <i class="fa fa-envelope-open-o" id="i_fd84_0"></i>
-                <a href="mailto:info@macity.edu.in">info@macity.edu.in</a
-                ><i class="fa fa-phone" id="i_fd84_1"></i>
-                <a href="tel:+917034555551">+91 7034 55555 1</a>
-              </div>
-              <div class="kingster-top-bar-right kingster-item-pdlr">
-                <ul
-                  class="notification-list kingster-top-bar-right-menu notification"
-                  id="notification-container"
-                >
-                  Loading...
-                </ul>
+  </div>
+  <div class="kingster-body-outer-wrapper">
+    <div class="kingster-body-wrapper clearfix kingster-with-frame">
+      <div class="kingster-top-bar">
+        <div class="kingster-top-bar-background"></div>
+        <div class="kingster-top-bar-container kingster-container">
+          <div class="kingster-top-bar-container-inner clearfix">
+            <div class="kingster-top-bar-left kingster-item-pdlr">
+              <i class="fa fa-envelope-open-o" id="i_fd84_0"></i>
+              <a href="mailto:info@macity.edu.in">info@macity.edu.in</a
+              ><i class="fa fa-phone" id="i_fd84_1"></i>
+              <a href="tel:+917034555514">+91 7034 55555 1</a>
+            </div>
+            <div class="kingster-top-bar-right kingster-item-pdlr">
+              <ul
+                class="notification-list kingster-top-bar-right-menu notification"
+                id="notification-container"
+              >
+                Loading...
+              </ul>
 
-                <div class="kingster-top-bar-right-social"></div>
-                <a
-                  class="kingster-top-bar-right-button"
-                  href="https://mdc.conext.in"
-                  target="_blank"
-                  >MDC Connect</a
-                >
-              </div>
+              <div class="kingster-top-bar-right-social"></div>
+              <a class="mdcrc-top-award" href="index.html">
+  <img src="upload/top-ten-college.jpeg" alt="Higher Education Top 10 Dental Colleges Award" />
+</a>
             </div>
           </div>
         </div>
-        <header
-          class="kingster-header-wrap kingster-header-style-plain kingster-style-menu-right kingster-sticky-navigation kingster-style-fixed"
-          data-navigation-offset="75px"
+      </div>
+    </div>
+
+    <header
+      class="kingster-header-wrap kingster-header-style-plain kingster-style-menu-right kingster-sticky-navigation kingster-style-fixed"
+      data-navigation-offset="75px"
+    >
+      <div class="kingster-header-background"></div>
+      <div class="kingster-header-container kingster-container">
+        <div
+          style="display: flex; align-items: center"
+          class="kingster-header-container-inner"
         >
-          <div class="kingster-header-background"></div>
-          <div class="kingster-header-container kingster-container">
-            <div class="kingster-header-container-inner clearfix">
-              <div class="kingster-logo kingster-item-pdlr">
-                <div class="kingster-logo-inner">
-                  <a class="" href="index.html"
-                    ><img width="80%" src="upload/logo.png" alt=""
-                  /></a>
-                </div>
-              </div>
-              <div class="kingster-navigation kingster-item-pdlr clearfix">
-                <div class="kingster-main-menu" id="kingster-main-menu">
-                  <ul id="menu-main-navigation-1" class="sf-menu">
-                    <li
-                      class="menu-item menu-item-home kingster-normal-menu menu-item-has-children"
-                    >
-                      <a href="index.html">Home</a>
-                      <!-- jassy commented 
-                                        <ul class="sub-menu">
-                                            <li class="menu-item menu-item-home" data-size="60"><a href="index.html">Homepage 1</a></li>
-                                            <li class="menu-item" data-size="60"><a href="homepage-2.html">Homepage 2</a></li>
-                                        </ul>
-                                        -->
+          <div class="kingster-logo kingster-item-pdlr">
+            <div class="kingster-logo-inner">
+              <a class="" href="index.html">
+                <img width="100%" src="upload/logo.png" alt="" />
+              </a>
+            </div>
+          </div>
+          <div class="kingster-navigation kingster-item-pdlr clearfix">
+            <div class="kingster-main-menu" id="kingster-main-menu">
+              <ul id="menu-main-navigation-1" class="sf-menu">
+                <li
+                  class="menu-item menu-item-home menu-item-has-children"
+                >
+                  <a href="index.html">Home</a>
+                </li>
+                <li
+                  class="menu-item menu-item-home menu-item-has-children kingster-normal-menu"
+                >
+                  <a class="sf-with-ul-pre">About HEI</a>
+                  <ul class="sub-menu">
+                    <li class="menu-item">
+                      <a href="/about-us.html">About Us: Overview</a>
                     </li>
-                    <li
-                      class="menu-item menu-item-home menu-item-has-children kingster-normal-menu"
-                    >
-                      <a href="about-us.html" class="sf-with-ul-pre"
-                        >About Us</a
+                    <li class="menu-item">
+                      <a href="act-and-statutes-or-moa.html"
+                        >Act and Statutes or MOA</a
                       >
-                      <!-- jassy commented 
-                                        <ul class="sub-menu">
-                                            <li class="menu-item menu-item-home" data-size="60"><a href="index.html">Homepage 1</a></li>
-                                            <li class="menu-item" data-size="60"><a href="homepage-2.html">Homepage 2</a></li>
-                                        </ul>
-                                        -->
                     </li>
-                    <!-- Jassy Commented
-                                    <li class="menu-item menu-item-has-children kingster-normal-menu"><a href="#" class="sf-with-ul-pre">Pages</a>
-                                        <ul class="sub-menu">
-                                            <li class="menu-item" data-size="60"><a href="about-us.html">About KU</a></li>
-                                            <li class="menu-item menu-item-has-children" data-size="60"><a href="blog-full-right-sidebar-with-frame.html" class="sf-with-ul-pre">Blog</a>
-                                                <ul class="sub-menu">
-                                                    <li class="menu-item menu-item-has-children"><a href="blog-full-right-sidebar-with-frame.html" class="sf-with-ul-pre">Blog Full</a>
-                                                        <ul class="sub-menu">
-                                                            <li class="menu-item"><a href="blog-full-right-sidebar-with-frame.html">Blog Full Right Sidebar With Frame</a></li>
-                                                            <li class="menu-item"><a href="blog-full-left-sidebar-with-frame.html">Blog Full Left Sidebar With Frame</a></li>
-                                                            <li class="menu-item"><a href="blog-full-both-sidebar-with-frame.html">Blog Full Both Sidebar With Frame</a></li>
-                                                            <li class="menu-item"><a href="blog-full-right-sidebar.html">Blog Full Right Sidebar</a></li>
-                                                            <li class="menu-item"><a href="blog-full-left-sidebar.html">Blog Full Left Sidebar</a></li>
-                                                            <li class="menu-item"><a href="blog-full-both-sidebar.html">Blog Full Both Sidebar</a></li>
-                                                        </ul>
-                                                    </li>
-                                                    <li class="menu-item menu-item-has-children"><a href="blog-grid-3-columns-no-space.html" class="sf-with-ul-pre">Blog Grid</a>
-                                                        <ul class="sub-menu">
-                                                            <li class="menu-item"><a href="blog-grid-2-columns.html">Blog Grid 2 Columns</a></li>
-                                                            <li class="menu-item"><a href="blog-grid-3-columns.html">Blog Grid 3 Columns</a></li>
-                                                            <li class="menu-item"><a href="blog-grid-4-columns.html">Blog Grid 4 Columns</a></li>
-                                                            <li class="menu-item"><a href="blog-grid-2-columns-no-space.html">Blog Grid 2 Columns No Space</a></li>
-                                                            <li class="menu-item"><a href="blog-grid-3-columns-no-space.html">Blog Grid 3 Columns No Space</a></li>
-                                                            <li class="menu-item"><a href="blog-grid-4-columns-no-space.html">Blog Grid 4 Columns No Space</a></li>
-                                                        </ul>
-                                                    </li>
-
-                                                    <li class="menu-item"><a href="standard-post-type.html">Single Post</a></li>
-                                                </ul>
-                                            </li>
-                                            <li class="menu-item menu-item-has-children" data-size="60"><a href="#" class="sf-with-ul-pre">Contact</a>
-                                                <ul class="sub-menu">
-                                                    <li class="menu-item"><a href="contact.html">Contact</a></li>
-                                                    <li class="menu-item"><a href="contact-2.html">Contact 2</a></li>
-                                                    <li class="menu-item"><a href="contact-3.html">Contact 3</a></li>
-                                                </ul>
-                                            </li>
-                                            <li class="menu-item menu-item-has-children" data-size="60"><a href="portfolio-3-columns.html" class="sf-with-ul-pre">Portfolio</a>
-                                                <ul class="sub-menu">
-                                                    <li class="menu-item menu-item-has-children"><a class="sf-with-ul-pre">Portfolio Grid</a>
-                                                        <ul class="sub-menu">
-                                                            <li class="menu-item"><a href="portfolio-2-columns.html">Portfolio 2 Columns</a></li>
-                                                            <li class="menu-item"><a href="portfolio-3-columns.html">Portfolio 3 Columns</a></li>
-                                                            <li class="menu-item"><a href="portfolio-4-columns.html">Portfolio 4 Columns</a></li>
-                                                            <li class="menu-item"><a href="portfolio-5-columns.html">Portfolio 5 Columns</a></li>
-                                                            <li class="menu-item"><a href="portfolio-2-columns-with-frame.html">Portfolio 2 Columns With Frame</a></li>
-                                                            <li class="menu-item"><a href="portfolio-3-columns-with-frame.html">Portfolio 3 Columns With Frame</a></li>
-                                                            <li class="menu-item"><a href="portfolio-4-columns-with-frame.html">Portfolio 4 Columns With Frame</a></li>
-                                                            <li class="menu-item"><a href="portfolio-2-columns-no-space.html">Portfolio 2 Columns No Space</a></li>
-                                                            <li class="menu-item"><a href="portfolio-3-columns-no-space.html">Portfolio 3 Columns No Space</a></li>
-                                                            <li class="menu-item"><a href="portfolio-4-columns-no-space.html">Portfolio 4 Columns No Space</a></li>
-                                                            <li class="menu-item"><a href="portfolio-5-columns-no-space.html">Portfolio 5 Columns No Space</a></li>
-                                                        </ul>
-                                                    </li>
-                                                    <li class="menu-item menu-item-has-children"><a class="sf-with-ul-pre">Portfolio Masonry</a>
-                                                        <ul class="sub-menu">
-                                                            <li class="menu-item"><a href="portfolio-masonry-4-columns.html">Masonry 4 Columns</a></li>
-                                                            <li class="menu-item"><a href="portfolio-masonry-3-columns.html">Masonry 3 Columns</a></li>
-                                                            <li class="menu-item"><a href="portfolio-masonry-2-columns.html">Masonry 2 Columns</a></li>
-                                                            <li class="menu-item"><a href="portfolio-masonry-4-columns-no-space.html">Masonry 4 Columns No Space</a></li>
-                                                            <li class="menu-item"><a href="portfolio-masonry-3-columns-no-space.html">Masonry 3 Columns No Space</a></li>
-                                                            <li class="menu-item"><a href="portfolio-masonry-2-columns-no-space.html">Masonry 2 Columns No Space</a></li>
-                                                        </ul>
-                                                    </li>
-
-                                                 <li class="menu-item menu-item-has-children"><a class="sf-with-ul-pre" href="singleportfolio.html">Single Portfolio</a></li>
-                                                </ul>
-                                            </li>
-                                            <li class="menu-item" data-size="60"><a href="gallery.html">Gallery</a></li>
-                                            <li class="menu-item" data-size="60"><a href="price-table.html">Price Table</a></li>
-                                            <li class="menu-item" data-size="60"><a href="maintenance.html">Maintenance</a></li>
-                                            <li class="menu-item" data-size="60"><a href="coming-soon.html">Coming Soon</a></li>
-                                            <li class="menu-item" data-size="60"><a href="404.html">404 Page</a></li>
-                                        </ul>
-                                    </li>
-                                     -->
+                    <li class="menu-item">
+                      <a href="institutional-development-plan.html"
+                        >Institutional Development Plan</a
+                      >
+                    </li>
                     <li
-                      class="menu-item menu-item-has-children kingster-normal-menu"
+                      class="menu-item menu-item-has-children"
+                      data-size="60"
                     >
-                      <a class="sf-with-ul-pre">Academics</a>
+                      <a class="sf-with-ul-pre"
+                        >Accreditation/Ranking Status</a
+                      >
                       <ul class="sub-menu">
-                        <b>
-                          <li
-                            class="menu-item menu-item-has-children"
-                            data-size="60"
-                          >
-                            <a class="sf-with-ul-pre">Courses</a>
-                            <ul class="sub-menu">
-                              <li class="menu-item menu-item-has-children">
-                                <a class="sf-with-ul-pre">UG & PG</a>
-                                <ul>
-                                  <li class="menu-item">
-                                    <a href="bachelor-of-dental-surgery.html"
-                                      >BDS (Bachelor Dental Surgery)</a
-                                    >
-                                  </li>
-                                  <li class="menu-item">
-                                    <a href="master-of-dental-surgery.html"
-                                      >MDS (Master Dental Surgery)</a
-                                    >
-                                  </li>
-                                </ul>
+                         <b>
+                              <li class="menu-item" data-size="60">
+                                <a href="naac.html">NAAC</a>
                               </li>
-                              <li class="menu-item menu-item-has-children">
-                                <a class="sf-with-ul-pre">Diploma</a>
-                                <ul>
-                                  <li class="menu-item">
-                                    <a href="dora.html"
-                                      >Dental Operating Room Assistant (DORA)</a
-                                    >
-                                  </li>
-                                  <li class="menu-item">
-                                    <a href="dental-mechanic.html"
-                                      >dental mechanic (DM)</a
-                                    >
-                                  </li>
-                                </ul>
-                              </li>
-                            </ul>
-                          </li>
-                          <li class="menu-item" data-size="60">
-                            <a href="library.html">Library</a>
-                          </li>
-                          <li class="menu-item" data-size="60">
-                            <a href="feedbacks.html">Feedbacks</a>
-                          </li>
-                          <li class="menu-item" data-size="60">
-                            <a href="journals.html">Journals</a>
-                          </li>
-                          <li class="menu-item" data-size="60">
-                            <a href="admission.html">Admission Procedures</a>
-                          </li>
-                          <li class="menu-item" data-size="60">
-                            <a href="code-of-conduct.html">Code of Conduct</a>
-                          </li>
-                          <li class="menu-item" data-size="60">
-                            <a href="facilities.html">Facilities</a>
-                          </li>
-                          <li class="menu-item" data-size="60">
-                            <a href="awards.html">Awards & Achievements</a>
-                          </li>
-                        </b>
-                      </ul>
-                    </li>
-                    <li
-                      class="menu-item menu-item-has-children kingster-mega-menu"
-                    >
-                      <a class="sf-with-ul-pre">Departments</a>
-                      <div class="sf-mega sf-mega-full megaimg">
-                        <ul class="sub-menu">
-                          <li
-                            class="menu-item menu-item-has-children"
-                            data-size="15"
-                          >
-                            <a class="sf-with-ul-pre"
-                              >Basic Science Departments</a
-                            >
-                            <ul class="sub-menu">
-                              <li class="menu-item">
-                                <a href="anatomy.html">Anatomy</a>
-                              </li>
-                              <li class="menu-item">
-                                <a href="physiology.html">Physiology</a>
-                              </li>
-                              <li class="menu-item">
-                                <a href="biochemistry.html">Biochemistry</a>
-                              </li>
-                              <li class="menu-item">
-                                <a href="general-pathology.html"
-                                  >General Pathology</a
-                                >
-                              </li>
-                            </ul>
-                          </li>
-                          <li
-                            class="menu-item menu-item-has-children"
-                            data-size="10"
-                          >
-                            <a><br /></a>
-                            <ul class="sub-menu">
-                              <li class="menu-item">
-                                <a href="general-microbiology.html"
-                                  >General Microbiology</a
-                                >
-                              </li>
-                              <li class="menu-item">
-                                <a href="pharmacology.html">Pharmacology</a>
-                              </li>
-                              <li class="menu-item">
-                                <a href="general-medicine.html"
-                                  >General Medicine</a
-                                >
-                              </li>
-                              <li class="menu-item">
-                                <a href="general-surgery.html"
-                                  >General Surgery</a
-                                >
-                              </li>
-                            </ul>
-                          </li>
-                          <li
-                            class="menu-item menu-item-has-children"
-                            data-size="15"
-                          >
-                            <a href="#" class="sf-with-ul-pre"
-                              >Dental Departments</a
-                            >
-                            <ul class="sub-menu">
-                              <li class="menu-item">
-                                <a href="oral-pathology.html"
-                                  >Oral Pathology and Microbiology</a
-                                >
-                              </li>
-                              <li class="menu-item">
-                                <a href="public-health.html"
-                                  >Public Health Dentistry</a
-                                >
-                              </li>
-                              <li class="menu-item">
-                                <a href="periodontology.html">Periodontology</a>
-                              </li>
-                              <li class="menu-item">
-                                <a href="oral-medicine-and-radiology.html"
-                                  >Oral Medicine and Radiology</a
-                                >
-                              </li>
-                            </ul>
-                          </li>
-                          <li
-                            class="menu-item menu-item-has-children"
-                            data-size="20"
-                          >
-                            <a><br /></a>
-                            <ul class="sub-menu">
-                              <li class="menu-item">
-                                <a href="orthodontics.html"
-                                  >Orthodontics & Dentofacial Orthopaedics</a
-                                >
-                              </li>
-                              <li class="menu-item">
-                                <a href="oral-and-maxilofacial-surgery.html"
-                                  >Oral and Maxillofacial Surgery</a
-                                >
-                              </li>
-                              <li class="menu-item">
+                              <li class="menu-item" data-size="60">
                                 <a
-                                  href="conservative-dentistry-&-edodontics.html"
-                                  >Conservative Dentistry & Endodontics</a
+                                  href="NAAC_Files/NIRF/NIRF_2026.pdf"
+                                  target="_blank"
+                                  >NIRF 2026</a
                                 >
                               </li>
-                              <li class="menu-item">
-                                <a href="prosthodontic.html"
-                                  >Prosthodontics & Crown and Bridge</a
+                              <li class="menu-item" data-size="60">
+                                <a
+                                  href="NAAC_Files/NIRF/NIRF_2025.pdf"
+                                  target="_blank"
+                                  >NIRF 2025</a
                                 >
                               </li>
-                              <li class="menu-item">
-                                <a href="pedodontics.html"
-                                  >Pedodontics & Preventive Dentistry</a
+                              <li class="menu-item" data-size="60">
+                                <a
+                                  href="NAAC_Files/NIRF/NIRF_2023.pdf"
+                                  target="_blank"
+                                  >NIRF 2023</a
                                 >
                               </li>
-                            </ul>
-                          </li>
-                        </ul>
-                      </div>
+                              <li class="menu-item" data-size="60">
+                                <a
+                                  href="NAAC_Files/NIRF/NIRF_2022.pdf"
+                                  target="_blank"
+                                  >NIRF 2022</a
+                                >
+                              </li></b
+                            >
+                      </ul>
                     </li>
 
-                    <li class="menu-item kingster-normal-menu"><a href="/research">Research</a></li>
-<li
-                      class="menu-item current-menu-item kingster-normal-menu"
-                    >
-                      <a>Activities</a>
-                      <ul class="sub-menu">
-                        <b>
-                          <li class="menu-item" data-size="60">
-                            <a href="mdrc-gallery.html">Gallery</a>
+                    <li class="menu-item">
+                      <a href="recognition-approval.html"
+                        >Recognition/Approval</a
+                      >
+                    </li>
+                    <li class="menu-item menu-item-has-children">
+                        <a class="sf-with-ul-pre">Institutional Details</a>
+                        <ul class="sub-menu">
+                          <li class="menu-item">
+<a href="faculty-pg-details.html">Faculty/PG Details</a>                          </li>
+                          <li class="menu-item">
+                            <a href="faculty-pg-biometrics.html">Faculty/PG Biometrics</a>
                           </li>
-                          <li class="menu-item" data-size="60">
-                            <a href="clubs.html">Clubs</a>
+                          <li class="menu-item">
+                            <a href="op-details.html">OP Details</a>
                           </li>
-
-                          <li class="menu-item" data-size="60">
-                            <a href="mdcrc-scholarship.html">Scholarships</a>
+                          <li class="menu-item">
+                            <a href="ip-details.html">IP Details</a>
                           </li>
-                          <li class="menu-item" data-size="60">
-                            <a href="satelite-clinic.html">Satellite Clinic</a>
-                          </li>
-                          <li class="menu-item" data-size="60">
-                            <a href="alumni.html">Alumni </a>
-                          </li>
-                          <li class="menu-item" data-size="60">
-                            <a href="students-union.html">Students Union</a>
-                          </li>
-                          <li class="menu-item" data-size="60">
-                            <a href="women-cell.html">Womens Cell</a>
-                          </li>
-                          <li class="menu-item" data-size="60">
-                            <a href="news-page.html">MDC News</a>
-                          </li></b
-                        >
-                      </ul>
+                          <li class="menu-item">
+<a href="major-clinical-procedures.html">
+    Major Clinical Procedures
+  </a>                          </li>
+                        </ul>
+                      </li>
+                    <li class="menu-item">
+                      <a href="NAAC_Files/aqar2023-2024.pdf" target="_blank">Annual Reports</a>
+                    </li>
+                    <!-- <li class="menu-item">
+                      <a href="audited-accounts.html">Audited Accounts</a>
+                    </li> -->
+                  </ul>
+                </li>
+                <li
+                  class="menu-item menu-item-home menu-item-has-children kingster-normal-menu"
+                >
+                  <a href="about-us.html" class="sf-with-ul-pre"
+                    >Administration</a
+                  >
+                  <ul class="sub-menu">
+                    <li class="menu-item">
+                      <a href="/about-us.html#board-of-directors"
+                        >Board of Management</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="/about-us.html#principal-message">Principal</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="finance-officer.html">Finance Officer</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="internal-complaint-committee.html"
+                        >Internal Complaint Committee</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="academic-leadership.html"
+                        >Academic Leadership</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li
+                  class="menu-item menu-item-has-children kingster-normal-menu"
+                >
+                  <a class="sf-with-ul-pre">Academics</a>
+                  <ul class="sub-menu">
+                    <li class="menu-item" data-size="60">
+                      <a href="/assets/MDCRC 2024 ACADEMIC CALENDER.pdf"
+                        >Academic Calendar</a
+                      >
                     </li>
                     <li
-                      class="menu-item menu-item-has-children kingster-normal-menu"
+                      class="menu-item menu-item-has-children"
+                      data-size="60"
                     >
-                      <a class="sf-with-ul-pre">Accreditations</a>
+                      <a class="sf-with-ul-pre">Academic Programs</a>
                       <ul class="sub-menu">
-                        <b>
-                          <li class="menu-item" data-size="60">
-                            <a href="naac.html">NAAC</a>
-                          </li>
-                          <li class="menu-item" data-size="60">
-                            <a
-                              href="NAAC_Files/NIRF/NIRF_2023.pdf"
-                              target="_blank"
-                              >NIRF 2023</a
-                            >
-                          </li>
-                          <li class="menu-item" data-size="60">
-                            <a
-                              href="NAAC_Files/NIRF/NIRF_2022.pdf"
-                              target="_blank"
-                              >NIRF 2022</a
-                            >
-                          </li></b
-                        >
+                        <li class="menu-item menu-item-has-children">
+                          <a class="sf-with-ul-pre">UG & PG</a>
+                          <ul>
+                            <li class="menu-item">
+                              <a href="bachelor-of-dental-surgery.html"
+                                >BDS(Bachelor Dental Surgery)</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="master-of-dental-surgery.html"
+                                >MDS(Master Dental Surgery)</a
+                              >
+                            </li>
+                          </ul>
+                        </li>
+                        <li class="menu-item menu-item-has-children">
+                          <a class="sf-with-ul-pre">Diploma</a>
+                          <ul>
+                             <li class="menu-item">
+                              <a href="dora.html"
+                                >Dental Operating <br/> Room Assistant (DORA)</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="dental-mechanic.html"
+                                >Dental Mechanic (DM)</a
+                              >
+                            </li>
+                             <li class="menu-item">
+                              <a href="dental-hygienist.html"
+                                >Dental Hygienist (DH)</a
+                              >
+                            </li>
+                          </ul>
+                        </li>
                       </ul>
+                    </li>
+                    <li class="menu-item menu-item-has-children">
+                      <a class="sf-with-ul-pre">Departments</a>
+                      <ul class="sub-menu">
+                        <li class="menu-item menu-item-has-children">
+                          <a class="sf-with-ul-pre">Basic Science Departments</a>
+                          <ul class="sub-menu">
+                            <li class="menu-item">
+                              <a href="anatomy.html">Anatomy</a>
+                            </li>
+                            <li class="menu-item">
+                              <a href="physiology.html">Physiology</a>
+                            </li>
+                            <li class="menu-item">
+                              <a href="biochemistry.html">Biochemistry</a>
+                            </li>
+                            <li class="menu-item">
+                              <a href="general-pathology.html"
+                                >General Pathology</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="general-microbiology.html"
+                                >General Microbiology</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="pharmacology.html">Pharmacology</a>
+                            </li>
+                            <li class="menu-item">
+                              <a href="general-medicine.html"
+                                >General Medicine</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="general-surgery.html"
+                                >General Surgery</a
+                              >
+                            </li>
+                          </ul>
+                        </li>
+                        <li class="menu-item menu-item-has-children">
+                          <a class="sf-with-ul-pre">Dental Departments</a>
+                          <ul class="sub-menu">
+                            <li class="menu-item">
+                              <a href="oral-pathology.html"
+                                >Oral Pathology and Microbiology</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="public-health.html"
+                                >Public Health Dentistry</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="periodontology.html">Periodontology</a>
+                            </li>
+                            <li class="menu-item">
+                              <a href="oral-medicine-and-radiology.html"
+                                >Oral Medicine and Radiology</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="orthodontics.html"
+                                >Orthodontics & Dentofacial Orthopaedics</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="oral-and-maxilofacial-surgery.html"
+                                >Oral & Maxillofacial Surgery</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a
+                                href="conservative-dentistry-&-edodontics.html"
+                                >Conservative Dentistry & Endodontics</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="prosthodontic.html"
+                                >Prosthodontics & Crown and Bridge</a
+                              >
+                            </li>
+                            <li class="menu-item">
+                              <a href="pedodontics.html"
+                                >Pedodontics & Preventive Dentistry</a
+                              >
+                            </li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+                    <li class="menu-item">
+                      <a href="naac.html#quick-links-section"
+                        >Internal Quality Assurance Cell (IQAC)</a
+                      >
                     </li>
                     <li class="menu-item" data-size="60">
-                      <a href="careers.html">Careers</a>
+                      <a href="library.html">Library</a>
+                    </li>
+                    <li class="menu-item" data-size="60">
+                      <a href="academic-collaborations.html"
+                        >Academic Collaborations</a
+                      >
+                    </li>
+                    <li class="menu-item" data-size="60">
+                      <a href="feedbacks.html">Feedbacks</a>
+                    </li>
+                    <li class="menu-item" data-size="60">
+                      <a href="journals.html">Journals</a>
+                    </li>
+                    <li class="menu-item" data-size="60">
+                      <a href="admission.html">Admission Procedures</a>
+                    </li>
+                    <li class="menu-item" data-size="60">
+                      <a href="code-of-conduct.html">Code of Conduct</a>
+                    </li>
+                    <li class="menu-item" data-size="60">
+                      <a href="facilities.html">Facilities</a>
+                    </li>
+                    <li class="menu-item" data-size="60">
+                      <a href="awards.html">Awards & Achievements</a>
+                    </li>
+                  </ul>
+                </li>
+                <li
+                  class="menu-item menu-item-has-children kingster-normal-menu"
+                >
+                  <a class="sf-with-ul-pre">Admission & Fee</a>
+                  <ul class="sub-menu">
+                    <li class="menu-item">
+                      <a href="prospectus.html">Prospectus</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="dept-of-admission.html"
+                        >Department of Admission</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="admission.html"
+                        >Admission Process And Guidelines</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li class="menu-item kingster-normal-menu"><a href="/research">Research</a></li>
+                <li
+                  class="menu-item menu-item-has-children kingster-normal-menu"
+                >
+                  <a class="sf-with-ul-pre">Student Life</a>
+                  <ul class="sub-menu">
+                    <li class="menu-item">
+                        <a href="sports-facilities.html">Sports Facilities</a>
+                      </li>
+                      <li class="menu-item">
+                        <a href="clubs.html">Clubs</a>
+                      </li>
+                      <li class="menu-item">
+                        <a href="mdcrc-scholarship.html">Scholarships</a>
+                      </li>
+                      <li class="menu-item">
+                        <a href="nss-activities.html">NSS</a>
+                      </li>
+                      <li class="menu-item">
+                        <a href="hostel-details.html">Hostel Details</a>
+                      </li>
+                      <li class="menu-item">
+                        <a href="students-union.html">Students Union</a>
+                      </li>
+                    <li class="menu-item">
+                      <a href="placement-cell-and-activities.html"
+                        >Placement Cell and Activities</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="index.html#grievance-redressal-cell"
+                        >Student Grievance Redressal Committee (SGRC)</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="health-facilities.html">Health Facilities</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="internal-complaint-committee.html"
+                        >Internal Complaint Committee</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="women-cell.html">Women Cell</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="index.html#grievance-redressal-cell">Anti-Ragging Cell</a>
+                    </li>
+                  </ul>
+                </li>
+                <li
+                  class="menu-item menu-item-has-children kingster-normal-menu"
+                >
+                  <a class="sf-with-ul-pre">Alumni</a>
+                  <ul class="sub-menu">
+                    <li class="menu-item">
+                      <a href="alumni.html">Alumni Association</a>
+                    </li>
+                  </ul>
+                </li>
+                <li
+                  class="menu-item current-menu-item menu-item-has-children kingster-normal-menu"
+                >
+                  <a class="sf-with-ul-pre">Information Corner</a>
+                  <ul class="sub-menu">
+                    <li class="menu-item">
+                      <a href="circulars-and-notices.html"
+                        >Circulars and Notices</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="mass-media.html"
+                        >MDC in Mass Media</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="announcements.html">Announcements</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="/index.html#newsletterColumn">Newsletters</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="satelite-clinic.html">Satellite Clinic</a>
+                    </li>
+                     <li class="menu-item">
+                      <a href="news-page.html"
+                        >News & Achievements</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="events.html"
+                        >Recent Events</a
+                      >
+                    </li>
+                    <li class="menu-item">
+                      <a href="careers.html">Job Openings</a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="menu-item">
+                    <a href="mdrc-gallery.html">Gallery</a>
+                  </li>
+                  <li class="menu-item">
+                    <a href="careers.html">Careers</a>
+                  </li>
+                  <li class="menu-item">
+                    <a href="contact-us.html">Contact Us</a>
+                  </li></li>
+                      <div class="kingster-main-menu-right-wrap clearfix">
+                        <div class="kingster-main-menu-search" id="kingster-top-search">
+                          <i class="icon_search"></i>
+                          <span>Search</span>
+                        </div>
+                        <div class="kingster-top-search-wrap">
+                          <div class="kingster-top-search-close"></div>
+                          <div class="kingster-top-search-row">
+                            <div class="kingster-top-search-cell">
+                              <form role="search" method="get" class="search-form" action="search.html">
+                                <input
+                                  type="text"
+                                  class="search-field kingster-title-font"
+                                  placeholder="Search..."
+                                  value=""
+                                  name="q"
+                                />
+                                <div class="kingster-top-search-submit">
+                                  <i class="fa fa-search"></i>
+                                </div>
+                                <input
+                                  type="submit"
+                                  class="search-submit"
+                                  value="Search"
+                                />
+                                <div class="kingster-top-search-close">
+                                  <i class="icon_close"></i>
+                                </div>
+                              </form>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </li>
                   </ul>
                   <div
                     class="kingster-navigation-slide-bar"
-                    id="kingster-navigation-slide-bar"
-                  ></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <div
-          class="kingster-page-title-wrap kingster-style-medium kingster-left-align"
-        >
-          <div class="kingster-header-transparent-substitute"></div>
-          <div class="kingster-page-title-overlay"></div>
-          <div class="kingster-page-title-container kingster-container">
-            <div class="kingster-page-title-content kingster-item-pdlr">
-              <div class="kingster-page-caption">MDCRC</div>
-              <h1 class="kingster-page-title">News & Updates</h1>
+                    id="kingster-navigation-slide-bar">
+                  </div>
             </div>
           </div>
         </div>
-        <div class="kingster-page-wrapper" id="kingster-page-wrapper">
-          <div class="gdlr-core-page-builder-body">
-            <div class="gdlr-core-pbf-section">
-              <div
-                class="gdlr-core-pbf-section-container gdlr-core-container clearfix"
-              >
-                <div class="gdlr-core-pbf-element">
-                  <div id="loadingAnimation" class="loading-animation"></div>
-                  <div id="newsContainer" style="display: none"></div>
-                </div>
-              </div>
-            </div>
-          </div>
+      </div>
+    </header>
+    <div class="kingster-page-title-wrap kingster-style-medium kingster-left-align">
+  <div class="kingster-header-transparent-substitute"></div>
+  <div class="kingster-page-title-overlay"></div>
+  <div class="kingster-page-title-container kingster-container">
+    <div class="kingster-page-title-content kingster-item-pdlr">
+      <div class="kingster-page-caption">MDCRC</div>
+      <h1 class="kingster-page-title">News & Updates</h1>
+    </div>
+  </div>
+</div>
+<div class="kingster-page-wrapper" id="kingster-page-wrapper">
+  <div class="gdlr-core-page-builder-body">
+    <div class="gdlr-core-pbf-section">
+      <div class="gdlr-core-pbf-section-container gdlr-core-container clearfix">
+        <div class="gdlr-core-pbf-element">
+          <div id="loadingAnimation" class="loading-animation" style="display: none;"></div>
+          <div id="errorContainer" class="error-message" style="display: none;"></div>
+          <div id="newsContainer" class="news-grid"></div>
+          <div id="paginationContainer" class="pagination" style="margin-top: 20px; text-align: center;"></div>
         </div>
-        <!-- <div
-                      class="gdlr-core-load-more-wrap gdlr-core-js gdlr-core-center-align gdlr-core-item-pdlr"
-                      data-ajax="gdlr_core_post_ajax"
-                      data-target="gdlr-core-blog-item-holder"
-                      data-target-action="append"
-                    >
-                      <a
-                        href="#"
-                        class="gdlr-core-load-more gdlr-core-button-color"
-                        data-ajax-name="paged"
-                        data-ajax-value="2"
-                        >Load More</a
-                      >
-                    </div> -->
+      </div>
+    </div>
+  </div>
+</div>
         <footer>
           <div class="kingster-footer-wrapper">
             <div class="kingster-footer-container kingster-container clearfix">
@@ -861,14 +1465,15 @@
                       <br />
                       Manoor - Chekanoor Road, <br />
                       Manoor, Edappal, Malappuram, <br />
-                      Kerala 679578
+                      Kerala 679578<br /><br />
+
+              0494 2697020, 21, 22 <br />
+              7034555514
                     </p>
                     <p>
-                      <span id="span_1dd7_11">
+                      <!-- <span id="span_1dd7_11">
                         Toll free:<a href="tel:18008430066"> 18008430066</a>
-                      </span>
-                      <!-- <br> <span id="span_1dd7_11"> Hospital/Clinic:<a href="tel:0494 269720"> 0494 269720, 21</a> </span> | <span id="span_1dd7_11"> <a href="tel:7034555514">+91 7034555514</a></span> -->
-                      <br />
+                      </span><br /> -->
                       <span
                         class="gdlr-core-space-shortcode"
                         id="span_1dd7_12"
@@ -904,6 +1509,9 @@
                       id="menu-our-campus"
                       class="gdlr-core-custom-menu-widget gdlr-core-menu-style-plain"
                     >
+                    <li class="menu-item">
+                      <a href="about-us.html">Academic Calendar</a>
+                    </li>
                       <li class="menu-item">
                         <a href="about-us.html">About Us</a>
                       </li>
@@ -921,6 +1529,7 @@
                         <a href="dental-mechanic.html">Dental Mechanic</a>
                       </li>
                       <li class="menu-item"><a href="dora.html">DORA</a></li>
+                      <li class="menu-item"><a href="dental-hygienist.html">Dental Hygienist</a></li>
                       <li class="menu-item">
                         <a href="contact-us.html">Contact</a>
                       </li>
@@ -952,7 +1561,7 @@
                       <li class="menu-item">
                         <a
                           target="_blank"
-                          href="https://www.facebook.com/people/Malabar-Dental-College-Research-Centre/100067331926532/"
+                          href="https://www.facebook.com/malabarAcademicCity/"
                           >Facebook</a
                         >
                       </li>
@@ -1033,9 +1642,9 @@
               class="kingster-copyright-container kingster-container clearfix"
             >
               <div class="kingster-copyright-left kingster-item-pdlr">
-                Copyright © 2023 Malabar Dental College |
+                Copyright © 2026 Malabar Dental College
                 <a style="color: #fff" href="dept_of_IT.html"
-                  >Department of IT 💻</a
+                  ></a
                 >
               </div>
               <div class="kingster-copyright-right kingster-item-pdlr">
@@ -1045,7 +1654,7 @@
                   style="color: #3db166"
                 >
                   <a
-                    href="https://www.facebook.com/people/Malabar-Dental-College-Research-Centre/100067331926532/"
+                    href="https://www.facebook.com/malabarAcademicCity/"
                     target="_blank"
                     class="gdlr-core-social-network-icon"
                     style="color: #3db166"
@@ -1098,111 +1707,241 @@
       type="text/javascript"
       src="plugins/goodlayers-core/plugins/combine/script.js"
     ></script>
-    <script>
-      // Function to create and append a news item element to the container
-      function createNewsItem(newsData, index) {
-        // Create a new div element with the class "gdlr-core-pbf-element"
-        const newsItemDiv = document.createElement("div");
-        newsItemDiv.className = `gdlr-core-item-list gdlr-core-item-mgb gdlr-core-column-30`;
-        newsItemDiv.style.padding = `0 10px`;
-        const newsDate = new Date(newsData.news_date);
-        const newsId = newsData.id;
-        let img = "upload/clg.jpg";
-        if (newsData.image_urls.length != 0) {
-          img = newsData.image_urls[0];
-        } else {
-          let random = Math.floor(Math.random() * (3 - 1 + 1)) + 1;
-          img = `upload/mdc_pics/mdc${random}.jpg`;
-        }
-        const formattedDate = newsDate.toLocaleDateString("en-US", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        });
 
-        // Set the HTML content of the news item div based on the provided template
-        newsItemDiv.innerHTML = `
-       <div class="gdlr-core-blog-modern gdlr-core-with-image gdlr-core-hover-overlay-content gdlr-core-opacity-on-hover gdlr-core-zoom-on-hover" >
-        <div class="gdlr-core-blog-modern-inner">
-          <div class="gdlr-core-blog-thumbnail gdlr-core-media-image">
-              <a class="news_subject" href='news-single-page.html?id=${newsId}'><img class="image_urls" src="${img}" style="height:450px;object-fit:cover"  width="1280" height="580" alt=""></a>
-        
+    <script>
+      let currentPage = 1;
+      let totalPages = 1;
+      const pageSize = 20;
+
+      function createNewsItem(newsData, index) {
+  const newsItemDiv = document.createElement("div");
+  newsItemDiv.className = `gdlr-core-item-list gdlr-core-item-mgb gdlr-core-column-30`;
+  
+  const newsDate = new Date(newsData.date);
+  console.log("newsData",newsData);
+  
+  const newsId = newsData.unique_id;
+  
+  function getFullImageUrl(url) {
+    if (!url) return null;
+    if (url.startsWith('http')) return url;
+    return `https://conext.in${url}`;
+  }
+
+  let img = "upload/clg.jpg";
+  if (newsData.news_banner) {
+    img = getFullImageUrl(newsData.news_banner);
+  } else if (newsData.attachments && newsData.attachments.length > 0 && newsData.attachments[0].picture) {          
+    img = getFullImageUrl(newsData.attachments[0].picture);
+  } else {
+    let random = Math.floor(Math.random() * 3) + 1;
+    img = `upload/mdc_pics/mdc${random}.jpg`;
+  }
+  
+  const formattedDate = newsDate.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short", // Shorter month name
+    day: "numeric",
+  });
+
+  // Truncate long titles
+  const title = newsData.subject.length > 60 
+    ? newsData.subject.substring(0, 60) + '...' 
+    : newsData.subject;
+
+  newsItemDiv.innerHTML = `
+  <div class="gdlr-core-blog-modern gdlr-core-with-image gdlr-core-hover-overlay-content gdlr-core-opacity-on-hover gdlr-core-zoom-on-hover">
+    <div class="gdlr-core-blog-modern-inner">
+      <div class="gdlr-core-blog-thumbnail gdlr-core-media-image">
+        <a class="news_subject" href='news-single-page.html?unique_id=${newsId}'>
+          <div class="image-container">
+            <img class="image_urls" src="${img}" alt="${title}" loading="lazy">
           </div>
-          <div class="gdlr-core-blog-modern-content gdlr-core-center-align">
-            <h3 class="gdlr-core-blog-title gdlr-core-skin-title" style="font-size: 22px; font-weight: 700; letter-spacing: 0px;">
-              <a class="news_subject" href='news-single-page.html?id=${newsId}'>${newsData.news_subject}</a>
-            </h3>
-            <div class="gdlr-core-blog-info-wrapper gdlr-core-skin-divider">
-              <span class="gdlr-core-blog-info gdlr-core-blog-info-font gdlr-core-skin-caption gdlr-core-blog-info-date">
-                <a class="news_date" href='news-single-page.html?id=${newsId}'>${formattedDate}</a>
-              </span>
-            </div>
-          </div>
+        </a>            
+      </div>
+      <div class="gdlr-core-blog-modern-content gdlr-core-center-align">
+        <h3 class="gdlr-core-blog-title gdlr-core-skin-title">
+          <a class="news_subject" href='news-single-page.html?unique_id=${newsId}'>${title}</a>
+        </h3>
+        <div class="gdlr-core-blog-info-wrapper gdlr-core-skin-divider">
+          <span class="gdlr-core-blog-info gdlr-core-blog-info-font gdlr-core-skin-caption gdlr-core-blog-info-date">
+            📅 ${formattedDate}
+          </span>
         </div>
       </div>
+    </div>
+  </div>
   `;
 
-        return newsItemDiv;
+  return newsItemDiv;
+}
+
+      function renderPagination(totalItems) {
+        totalPages = Math.ceil(totalItems / pageSize);
+        const paginationContainer = document.getElementById("paginationContainer");
+        
+        if (!paginationContainer || totalPages <= 1) {
+          return;
+        }
+        
+        paginationContainer.innerHTML = '';
+        
+        const prevButton = document.createElement('button');
+        prevButton.innerHTML = '&laquo;';
+        prevButton.disabled = currentPage === 1;
+        prevButton.addEventListener('click', () => {
+          if (currentPage > 1) {
+            currentPage--;
+            fetchAndRenderNewsItems();
+          }
+        });
+        paginationContainer.appendChild(prevButton);
+        
+        const maxVisibleButtons = 5;
+        let startPage = Math.max(1, currentPage - Math.floor(maxVisibleButtons / 2));
+        let endPage = Math.min(totalPages, startPage + maxVisibleButtons - 1);
+        
+        if (endPage - startPage + 1 < maxVisibleButtons) {
+          startPage = Math.max(1, endPage - maxVisibleButtons + 1);
+        }
+        
+        if (startPage > 1) {
+          const firstButton = document.createElement('button');
+          firstButton.textContent = '1';
+          firstButton.addEventListener('click', () => {
+            currentPage = 1;
+            fetchAndRenderNewsItems();
+          });
+          paginationContainer.appendChild(firstButton);
+          
+          if (startPage > 2) {
+            const ellipsis = document.createElement('span');
+            ellipsis.textContent = '...';
+            paginationContainer.appendChild(ellipsis);
+          }
+        }
+        
+        for (let i = startPage; i <= endPage; i++) {
+          const pageButton = document.createElement('button');
+          pageButton.textContent = i;
+          if (i === currentPage) {
+            pageButton.classList.add('active');
+          }
+          pageButton.addEventListener('click', () => {
+            currentPage = i;
+            fetchAndRenderNewsItems();
+          });
+          paginationContainer.appendChild(pageButton);
+        }
+        
+        if (endPage < totalPages) {
+          if (endPage < totalPages - 1) {
+            const ellipsis = document.createElement('span');
+            ellipsis.textContent = '...';
+            paginationContainer.appendChild(ellipsis);
+          }
+          
+          const lastButton = document.createElement('button');
+          lastButton.textContent = totalPages;
+          lastButton.addEventListener('click', () => {
+            currentPage = totalPages;
+            fetchAndRenderNewsItems();
+          });
+          paginationContainer.appendChild(lastButton);
+        }
+        
+        const nextButton = document.createElement('button');
+        nextButton.innerHTML = '&raquo;';
+        nextButton.disabled = currentPage === totalPages;
+        nextButton.addEventListener('click', () => {
+          if (currentPage < totalPages) {
+            currentPage++;
+            fetchAndRenderNewsItems();
+          }
+        });
+        paginationContainer.appendChild(nextButton);
       }
 
-      // Function to fetch data from the API and render news items in a grid
       function fetchAndRenderNewsItems() {
-        // Replace 'YOUR_API_URL_HERE' with the actual API endpoint
-        const apiUrl = "https://app.conext.in/news/api/news/";
-        loadingAnimation.style.display = "block";
-        newsContainer.style.display = "none";
+        const apiUrl = `https://conext.in/news/api/get_org_news_articles/1/?page=${currentPage}`;
+        const loadingAnimation = document.getElementById("loadingAnimation");
+        const newsContainer = document.getElementById("newsContainer");
+        
+        if (loadingAnimation) loadingAnimation.style.display = "block";
+        if (newsContainer) newsContainer.style.display = "none";
+        
         fetch(apiUrl)
-          .then((response) => response.json())
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error('Network response was not ok');
+            }
+            return response.json();
+          })
           .then((apiResponse) => {
             const container = document.getElementById("newsContainer");
+            
+            if (!apiResponse || !apiResponse.results || !apiResponse.results.data) {
+                throw new Error('Invalid API response structure');
+            }
+            
+            if (container) container.innerHTML = '';
+            
 
-            apiResponse.forEach((item) => {
-              const newsItemElement = createNewsItem(item);
-              container.appendChild(newsItemElement);
-              loadingAnimation.style.display = "none";
-              newsContainer.style.display = "block";
+            apiResponse.results.data.forEach((item) => {
+              console.log(item);
+              
+                const newsItemElement = createNewsItem(item);
+                if (container) container.appendChild(newsItemElement);
             });
+            
+            if (apiResponse.count) {
+              renderPagination(apiResponse.count);
+            }
+            
+            if (loadingAnimation) loadingAnimation.style.display = "none";
+            if (newsContainer) newsContainer.style.display = "grid"; 
           })
           .catch((error) => {
             console.error("Error fetching data from the API:", error);
-            loadingAnimation.style.display = "none";
+            if (loadingAnimation) loadingAnimation.style.display = "none";
+            
+            const container = document.getElementById("newsContainer");
+            if (container) {
+              container.innerHTML = '<p style="text-align: center; color: red;">Failed to load news. Please try again later.</p>';
+              container.style.display = "block";
+            }
           });
       }
 
-      // Call the function to fetch and render news items
-      fetchAndRenderNewsItems();
+      document.addEventListener('DOMContentLoaded', function() {
+        fetchAndRenderNewsItems();
+      });
     </script>
+
     <script>
-      // Define the API URL to fetch notification data
       const apiUrlNotification =
         "https://app.conext.in/Notifications/api/latest-mdc-top-bar-notification/";
 
-      // Reference to the notification container
       const notificationContainer = document.getElementById(
         "notification-container"
       );
 
-      // Store the notification data and current index
       let notifications = [];
       let currentIndex = 0;
 
-      // Function to fetch and update notification data
       async function fetchAndUpdateNotifications() {
         try {
           const response = await fetch(apiUrlNotification);
           notifications = await response.json();
 
-          // Call the updateNotification function initially
           updateNotification();
 
-          // Set an interval to update notifications every 1.5 seconds
           setInterval(updateNotification, 4500);
         } catch (error) {
           console.error("Error fetching notifications:", error);
         }
       }
 
-      // Function to update the notification text
       function updateNotification() {
         if (notifications.length > 0) {
           const list = notificationContainer;
@@ -1211,7 +1950,6 @@
         }
       }
 
-      // Call the fetchAndUpdateNotifications function initially
       fetchAndUpdateNotifications();
     </script>
     <script type="text/javascript">

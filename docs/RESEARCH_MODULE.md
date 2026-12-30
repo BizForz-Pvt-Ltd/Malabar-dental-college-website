@@ -104,7 +104,7 @@ venv/bin/python research/run_tests.py --preview
 
 Open `http://127.0.0.1:8777/research`. Ctrl-C stops the server and deletes the cluster. For the dashboard, run Vite with `VITE_CONNECT_API_BASE_URL=http://127.0.0.1:8777` on port 5198. The browser acceptance script uses only the fixed, non-deployment preview token. Preview settings and data are never imported by production settings.
 
-The live website currently has a newer navigation than this static checkout. Merge the direct Research link into the actual deployed header rather than replacing live pages wholesale with older local copies. The original local `research.html` body remains intact; the new portal has its own directory. The live resource URLs remain unchanged.
+The production integration merges the latest `gh-pages` into `main`. Existing production HTML is preserved outside the Research menu items; `scripts/research-navigation.py` replaces only those menu subtrees. The portal shells are rebuilt from the production research page header and footer. The existing research pages and resource URLs remain intact.
 
 Before production acceptance: apply migrations on a staging clone, check the existing role/login/organisation-switch flows, configure private storage and its bucket/volume access policy, schedule and verify email delivery to actual approved recipients, test CORS and deep-link status codes on the production host, reconcile the newer live header, and physically scan the final QR on Android/iOS. These operational checks cannot be inferred from local tests.
 
@@ -119,3 +119,9 @@ This access rule supersedes the original anonymous submission requirement. Deplo
 The local preview includes the disposable account `research-preview@example.invalid` with password `ResearchPreview123!` for reviewing this login flow. These are fixture credentials only, never production credentials. The preview now includes the real shared Connect login handler. Text drafts are stored within the current browser tab and restored only for the same verified email; file attachments must be reselected after reauthentication. Signing out clears the portal’s token. It does not log the user out of a separate Connect browser session.
 
 The submission membership guard additionally requires the verified portal organisation’s short code to equal `MDC`. Registering another organisation’s portal does not permit its users to submit through this module. Organisation IDs are still resolved server-side.
+
+## GitHub Pages release branch
+
+The production repository is `BizForz-Pvt-Ltd/Malabar-dental-college-website`; GitHub Pages publishes the root of `gh-pages`, not `main`. PR #143 integrates the Research module from `main` into `gh-pages`. Conflict resolution preserves the complete current production versions of existing pages and changes only Research menu items. Validate with `python3 tests/test_research_navigation.py` and rebuild portal shells with `python3 scripts/build-research-shell.py`.
+
+At integration verification, both `https://app.conext.in/api/public/research/settings/` and `https://conext.in/api/public/research/settings/` returned 404. The backend must be deployed, migrated and configured before the portal is enabled in production. A clean Git merge alone does not establish live login or submission functionality.
