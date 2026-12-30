@@ -4559,7 +4559,7 @@
                           <a href="news-page.html">
                             <img
                               class="image_urls award1-image"
-                              src="http://app.conext.in/media/news_images/768b1b0f-2fe2-428e-82b5-73d3dfd869b2.jpg"
+                              src="https://app.conext.in/media/news_images/768b1b0f-2fe2-428e-82b5-73d3dfd869b2.jpg"
                               style="
                                 max-height: 350px !important;
                                 min-height: 350px !important;
@@ -4616,7 +4616,7 @@
                           <a href="news-page.html">
                             <img
                               class="image_urls award2-image"
-                              src="http://app.conext.in/media/news_images/1e5c05ec-914a-43b2-91de-a9a05c66f99b_IBWFsg7.jpeg"
+                              src="https://app.conext.in/media/news_images/1e5c05ec-914a-43b2-91de-a9a05c66f99b_IBWFsg7.jpeg"
                               style="
                                 max-height: 350px !important;
                                 width: 100%;
@@ -6215,48 +6215,7 @@
     </script>
 
 
-  <script>
-    const testimonialContainer = document.getElementById("testimonial-slider");
 
-    fetch("https://conext.in/website_manager/api/mdc/submit_testimonial/")
-      .then(response => response.json())
-      .then(data => {
-        console.log("API Response:", data); 
-
-        const testimonials = data.data || data; 
-
-        testimonials.forEach(item => {
-          let stars = "";
-          for (let i = 0; i < 5; i++) {
-            stars += i < item.star_rating
-              ? `<i class="fas fa-star"></i>`
-              : `<i class="far fa-star"></i>`;
-          }
-
-          const testimonialHTML = `
-            <div class="testimonial">
-              <div class="box">
-                <i class="fas fa-quote-left quote"></i>
-                <p>${item.testimonial}</p>
-                <div class="content">
-                  <div class="info">
-                    <div class="name">${item.name}</div>
-                    <div class="job">${item.designation}</div>
-                    <div class="stars">${stars}</div>
-                  </div>
-                  <div class="image">
-                    <img src="${item.picture}" alt="${item.name}" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          `;
-
-          testimonialContainer.innerHTML += testimonialHTML;
-        });
-      })
-      .catch(error => console.error("Error fetching testimonials:", error));
-  </script>
 
   <script>
   document.addEventListener("DOMContentLoaded", () => {
@@ -6795,7 +6754,7 @@ function displayMoreInfo(answerById, answerByName, answerByMobile,question) {
 <script>
       // Define the API URL to fetch notification data
       const apiUrl =
-        "http://app.conext.in/Notifications/api/latest-mdc-top-bar-notification/";
+        "https://app.conext.in/Notifications/api/latest-mdc-top-bar-notification/";
 
       // Reference to the notification container
       const notificationContainer = document.getElementById(
@@ -6828,6 +6787,8 @@ function displayMoreInfo(answerById, answerByName, answerByMobile,question) {
           const list = notificationContainer;
           list.innerHTML = `<li>${notifications[currentIndex].notification}</li>`;
           currentIndex = (currentIndex + 1) % notifications.length;
+        } else {
+          notificationContainer.textContent = "No current notices";
         }
       }
 
@@ -6843,7 +6804,7 @@ function displayMoreInfo(answerById, answerByName, answerByMobile,question) {
         const emailInput = document.getElementById("email").value;
 
         // Construct the API endpoint URL
-        const apiURL = "http://app.conext.in/news/news-letter-add-email/";
+        const apiURL = "https://app.conext.in/news/news-letter-add-email/";
 
         // Create data object for the API request
         const data = { email_id: emailInput };
@@ -6914,7 +6875,7 @@ function displayMoreInfo(answerById, answerByName, answerByMobile,question) {
       async function fetchGalleryData() {
         try {
           const response = await fetch(
-            "http://app.conext.in/Events/HomeGallery/"
+            "https://app.conext.in/Events/HomeGallery/"
           );
           const data = await response.json();
           return data;
@@ -7006,9 +6967,9 @@ function displayMoreInfo(answerById, answerByName, answerByMobile,question) {
 
       // API endpoint URLs
       const apiUrlUpcomingEvents =
-        "http://app.conext.in/Events/MdcUpcomingEventsList";
+        "https://app.conext.in/Events/MdcUpcomingEventsList";
       const apiUrlLatestEvents =
-        "http://app.conext.in/Events/MdcLatestEventsList";
+        "https://app.conext.in/Events/MdcLatestEventsList";
 
       function createEventElement(eventDate) {
         const dateObj = new Date(eventDate);
@@ -7112,7 +7073,7 @@ function displayMoreInfo(answerById, answerByName, answerByMobile,question) {
       async function fetchPopupData() {
         try {
           const response = await fetch(
-            "http://app.conext.in/Notifications/api/latest-mdc-notification/"
+            "https://app.conext.in/Notifications/api/latest-mdc-notification/"
           );
           const data = await response.json();
           return data[0];
@@ -7535,7 +7496,8 @@ function displayMoreInfo(answerById, answerByName, answerByMobile,question) {
           .appendChild(htmlDiv.childNodes[0]);
       } /*]]>*/
     </script>
-  </body>
+  <script src="js/home-testimonials.js"></script>
+</body>
 
   <script>
   async function fetchAndPopulateAwards() {
@@ -7662,60 +7624,7 @@ function displayMoreInfo(answerById, answerByName, answerByMobile,question) {
 </script>
 
 
-  <script>
-    function createTestimonial(t) {
-      const div = document.createElement("div");
-      div.classList.add("testimonial");
-      div.innerHTML = `
-        <div class="box">
-          <i class="fas fa-quote-left quote"></i>
-          <p>${t.text}</p>
-          <div class="content">
-            <div class="info">
-              <div class="name">${t.name}</div>
-              <div class="job">${t.job}</div>
-              <div class="stars">
-                ${renderStars(t.stars)}
-              </div>
-            </div>
-            <div class="image">
-              <img src="${t.image}" alt="${t.name}" />
-            </div>
-          </div>
-        </div>
-      `;
-      return div;
-    }
 
-  function renderStars(starCount) {
-    let stars = "";
-    for (let i = 1; i <= 5; i++) {
-      if (i <= starCount) {
-        stars += `<i class="fas fa-star"></i>`;
-      } else {
-        stars += `<i class="far fa-star"></i>`;
-      }
-    }
-    return stars;
-  }
-
-    async function fetchTestimonials() {
-    const res = await fetch("https://conext.in/website_manager/api/mdc/latest_testimonials/");
-    const data = await res.json();
-    data.forEach(t => document
-      .getElementById("testimonial-slider")
-      .appendChild(createTestimonial(t))
-    );
-  }
-  fetchTestimonials();
-
-  function renderTestimonials() {
-    const slider = document.getElementById("testimonial-slider");
-    testimonials.forEach(t => slider.appendChild(createTestimonial(t)));
-  }
-
-  renderTestimonials();
-  </script>
   
 </html>
 

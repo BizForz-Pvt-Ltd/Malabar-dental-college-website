@@ -1656,7 +1656,7 @@
       src="plugins/goodlayers-core/plugins/combine/script.js"
     ></script>
   <script>
-const apiUrl = "http://app.conext.in/mdsu/api/public-alumni/";
+const apiUrl = "https://app.conext.in/mdsu/api/public-alumni/";
 let currentPage = 1;
 let totalPages = 1;
 let itemsPerPage = null; // set dynamically once
@@ -1839,6 +1839,8 @@ fetchEvents(apiUrl);
           const list = notificationContainer;
           list.innerHTML = `<li>${notifications[currentIndex].notification}</li>`;
           currentIndex = (currentIndex + 1) % notifications.length;
+        } else {
+          notificationContainer.textContent = "No current notices";
         }
       }
 
