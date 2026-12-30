@@ -2,7 +2,8 @@
 (function () {
   "use strict";
   const slider = document.getElementById("testimonial-slider");
-  if (!slider) return;
+  const section = document.getElementById("student-testimonials");
+  if (!slider || !section) return;
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -60,9 +61,10 @@
       const items = Array.isArray(payload) ? payload : payload.data || payload.results;
       if (!Array.isArray(items)) throw new Error("Invalid testimonials response.");
       slider.replaceChildren(...items.map(card));
-      if (!items.length) slider.append(element("p", "testimonial-empty", "No published testimonials are available at the moment."));
+      section.hidden = items.length === 0;
     } catch {
-      slider.replaceChildren(element("p", "testimonial-empty", "Testimonials could not be loaded. Please try again later."));
+      slider.replaceChildren();
+      section.hidden = true;
     }
   }
   load();

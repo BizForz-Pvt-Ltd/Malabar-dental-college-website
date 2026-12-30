@@ -91,6 +91,8 @@
         padding: 0 30px; /* Add padding to the left and right */
       }
 
+      #student-testimonials[hidden] { display: none !important; }
+
       .testimonial {
         margin: 10px 20px 10px 10px;
         background: #fff;
@@ -5133,6 +5135,7 @@
               </div>
             </div>
 
+            <section id="student-testimonials" aria-label="Student testimonials" hidden>
             <div class="gdlr-core-title-item gdlr-core-item-pdb clearfix gdlr-core-center-align gdlr-core-title-item-caption-bottom gdlr-core-item-pdlr" style="padding-bottom: 40px; text-align:center;">
               <div class="gdlr-core-pbf-element">
                 <div class="gdlr-core-title-item-title-wrap clearfix">
@@ -5150,6 +5153,8 @@
                 </div>
               </div>
             </div>
+
+            </section>
 
             <div class="gdlr-core-pbf-wrapper" id="gdlr-core-wrapper-3">
               <div class="gdlr-core-pbf-background-wrap"></div>
@@ -7496,7 +7501,7 @@ function displayMoreInfo(answerById, answerByName, answerByMobile,question) {
           .appendChild(htmlDiv.childNodes[0]);
       } /*]]>*/
     </script>
-  <script src="js/home-testimonials.js"></script>
+  <script src="js/home-testimonials.js?v=20261230-review"></script>
 </body>
 
   <script>
