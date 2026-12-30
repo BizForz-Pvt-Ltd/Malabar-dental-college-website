@@ -50,7 +50,7 @@ def research_spans(source):
 
 def update(source):
     for start, end in reversed(research_spans(source)):
-        source = source[:start] + '<li class="menu-item kingster-normal-menu"><a href="/research">Research</a></li>' + source[end:]
+        source = source[:start] + '<li class="menu-item kingster-normal-menu"><a href="/research/">Research</a></li>' + source[end:]
     return source
 
 

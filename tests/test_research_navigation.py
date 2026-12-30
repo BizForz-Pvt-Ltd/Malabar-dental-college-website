@@ -10,7 +10,7 @@ class ResearchNavigationTests(unittest.TestCase):
         before='<ul><li><a>Academics</a><ul><li><a href="courses.html">Courses</a></li></ul></li>'
         research='<li class="menu-item-has-children"><a class="sf-with-ul-pre">Research</a><ul><li><a href="research-and-development.html">Research and Development Cell</a></li><li><a href="central-facilities.html">Central Facilities</a></li></ul></li>'
         after='<li><a>Student Life</a><ul><li><a href="nss.html">NSS</a></li></ul></li></ul>'
-        self.assertEqual(update(before+research+after),before+'<li class="menu-item kingster-normal-menu"><a href="/research">Research</a></li>'+after)
+        self.assertEqual(update(before+research+after),before+'<li class="menu-item kingster-normal-menu"><a href="/research/">Research</a></li>'+after)
     def test_commented_menus_and_body_content_preserved(self):
         source='<!-- <li><a>Research</a></li> --><article><h1>Research</h1><p>Existing production content</p></article>'
         self.assertEqual(update(source),source)

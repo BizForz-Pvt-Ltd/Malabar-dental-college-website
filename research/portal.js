@@ -81,7 +81,7 @@ async function requireMember() {
 function loginGate(message = "") {
   frame(
     titles["submit-idea"],
-    `<section class="research-auth-card" aria-label="MDC Connect login"><span class="research-auth-icon">${icon("lock")}</span><p class="research-eyebrow">MDC CONNECT MEMBERS</p><h2>Sign in to share your idea</h2><p>Use your existing MDC Connect account. We’ll verify your college membership before opening the research idea form.</p><form id="research-member-login"><div class="research-field"><label for="connect-email">MDC Connect email</label><input id="connect-email" name="username" type="email" autocomplete="username" placeholder="Your MDC Connect email address" required></div><div class="research-field"><label for="connect-password">Password</label><div class="research-password-wrap"><input id="connect-password" name="password" type="password" autocomplete="current-password" required><button type="button" id="research-password-toggle" aria-controls="connect-password" aria-pressed="false">Show</button></div></div><p id="research-login-message" class="research-help" role="alert">${esc(message)}</p><button class="research-button" id="research-login-submit" type="submit">Sign in with MDC Connect <span aria-hidden="true">→</span></button></form><p class="research-auth-footnote">Access is available only to active, verified MDC Connect members of this college.</p><a class="research-auth-back" href="/research">← Back to Research Portal</a></section>`,
+    `<section class="research-auth-card" aria-label="MDC Connect login"><span class="research-auth-icon">${icon("lock")}</span><p class="research-eyebrow">MDC CONNECT MEMBERS</p><h2>Sign in to share your idea</h2><p>Use your existing MDC Connect account. We’ll verify your college membership before opening the research idea form.</p><form id="research-member-login"><div class="research-field"><label for="connect-email">MDC Connect email</label><input id="connect-email" name="username" type="email" autocomplete="username" placeholder="Your MDC Connect email address" required></div><div class="research-field"><label for="connect-password">Password</label><div class="research-password-wrap"><input id="connect-password" name="password" type="password" autocomplete="current-password" required><button type="button" id="research-password-toggle" aria-controls="connect-password" aria-pressed="false">Show</button></div></div><p id="research-login-message" class="research-help" role="alert">${esc(message)}</p><button class="research-button" id="research-login-submit" type="submit">Sign in with MDC Connect <span aria-hidden="true">→</span></button></form><p class="research-auth-footnote">Access is available only to active, verified MDC Connect members of this college.</p><a class="research-auth-back" href="/research/">← Back to Research Portal</a></section>`,
   );
   document.querySelector("#research-password-toggle").onclick = (event) => {
     const input = document.querySelector("#connect-password");
@@ -206,7 +206,7 @@ const errorText = (error) =>
           )
           .join(" ");
 function frame(title, body, extra = "") {
-  root.innerHTML = `<div class="research-container"><nav class="research-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span>${section ? '<a href="/research">Research</a><span>›</span>' : ""}<span>${esc(title)}</span></nav><section class="research-hero" ${!section && settings?.banner ? `style="background-image:linear-gradient(90deg,#e4f1ecf2,#e4f1ecc9),url('${esc(settings.banner)}')"` : ""}><span class="research-eyebrow">Malabar Dental College & Research Centre</span><h1>${esc(title)}</h1>${extra}</section>${body}</div>`;
+  root.innerHTML = `<div class="research-container"><nav class="research-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span>${section ? '<a href="/research/">Research</a><span>›</span>' : ""}<span>${esc(title)}</span></nav><section class="research-hero" ${!section && settings?.banner ? `style="background-image:linear-gradient(90deg,#e4f1ecf2,#e4f1ecc9),url('${esc(settings.banner)}')"` : ""}><span class="research-eyebrow">Malabar Dental College & Research Centre</span><h1>${esc(title)}</h1>${extra}</section>${body}</div>`;
   document.title = `${title} | MDCRC`;
 }
 const empty = (msg) =>
@@ -437,7 +437,7 @@ async function ideaForm(member) {
         body: data,
       });
       sessionStorage.removeItem(memberDraftKey);
-      form.innerHTML = `<div class="research-success"><h2>Thank you for sharing your idea</h2><p>${esc(result.message)}</p><p>Your reference number is <strong>${esc(result.reference)}</strong>.</p><a href="/research">Return to Research Portal →</a></div>`;
+      form.innerHTML = `<div class="research-success"><h2>Thank you for sharing your idea</h2><p>${esc(result.message)}</p><p>Your reference number is <strong>${esc(result.reference)}</strong>.</p><a href="/research/">Return to Research Portal →</a></div>`;
     } catch (error) {
       if (error.login_required) {
         saveIdeaDraft(form);
@@ -462,7 +462,7 @@ async function ideaForm(member) {
 function showError(error) {
   frame(
     titles[section] || "Research",
-    `<div class="research-error" role="alert">${esc(errorText(error))}</div><div class="research-actions"><button class="research-button" id="retry">Try again</button><a class="research-button secondary" href="/research">Research home</a></div>`,
+    `<div class="research-error" role="alert">${esc(errorText(error))}</div><div class="research-actions"><button class="research-button" id="retry">Try again</button><a class="research-button secondary" href="/research/">Research home</a></div>`,
   );
   document.querySelector("#retry").onclick = () => location.reload();
 }

@@ -8,7 +8,7 @@ head = source[:source.index('        <div\n          class="kingster-page-title-
 head = head.replace('<head>', '<head>\n<base href="/">\n<meta name="description" content="Research at Malabar Dental College & Research Centre">', 1)
 head = head.replace('<title>Research | MDCRC</title>', '<title>Research Portal | MDCRC</title>')
 head = head.replace('</head>', '<link rel="stylesheet" href="/research/portal.css"></head>')
-head = head.replace(' current-menu-item', '').replace('<a href="/research">Research</a>', '<a href="/research" aria-current="page">Research</a>')
+head = head.replace(' current-menu-item', '').replace('<a href="/research/">Research</a>', '<a href="/research/" aria-current="page">Research</a>')
 footer = source[source.index('         <footer>'):]
 shell = head + '<main id="research-app" class="research-portal" aria-live="polite"><p class="research-state">Loading Research Portal…</p></main>\n' + footer
 # Keep page-local notification variables isolated when the static 404 shell loads this document.

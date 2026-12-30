@@ -4,6 +4,12 @@
   <head>
 <base href="/">
 <meta name="description" content="Research at Malabar Dental College & Research Centre">
+<script>
+// GitHub Pages resolves /research to this legacy .html file before the directory.
+if (location.pathname === '/research') {
+  location.replace('/research/' + location.search + location.hash);
+}
+</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="shortcut icon" href="/upload/favicon.ico" type="image/x-icon" />
@@ -476,7 +482,7 @@
                     </li> -->
                   </ul>
                 </li>
-                <li class="menu-item kingster-normal-menu"><a href="/research" aria-current="page">Research</a></li>
+                <li class="menu-item kingster-normal-menu"><a href="/research/" aria-current="page">Research</a></li>
                 <li class="menu-item menu-item-has-children">
                   <a>Student Life</a>
                   <ul class="sub-menu">
@@ -1011,7 +1017,7 @@
                     </li> -->
                   </ul>
                 </li>
-                <li class="menu-item kingster-normal-menu"><a href="/research" aria-current="page">Research</a></li>
+                <li class="menu-item kingster-normal-menu"><a href="/research/" aria-current="page">Research</a></li>
                 <li
                   class="menu-item menu-item-has-children kingster-normal-menu"
                 >
