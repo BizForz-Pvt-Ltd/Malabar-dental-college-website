@@ -34,3 +34,9 @@ Release verification adds a 40th backend case: another organisation is rejected 
 ## Production branch conflict resolution
 
 Resolved the `main` / `gh-pages` conflicts for PR #143 in the BizForz production repository. Verified exact preservation outside Research navigation for 181 production pages; all replaced menu subtrees are under 1 KB. Three navigation regression tests and JavaScript module syntax checks pass. All seven Research shells rebuild against the current production header/footer. Live research API endpoints still returned HTTP 404 during this check, so live submission/login verification remains blocked on backend deployment.
+
+## Research service activation
+
+The active Connect backend is `https://conext.in`. Its Research code and migrations were already installed, but the MDC portal had not been initialized. The separate legacy host `app.conext.in` does not serve the Research module. The portal frontend now uses `https://conext.in/api/public/research/`, including the existing Connect login endpoint on that same backend.
+
+Activation backed up the Research tables and environment, initialized the MDC tenant with the four activity categories and three existing research resource links, imported 61 current non-alumni batch labels from Connect, configured private file storage outside the web root and scheduled the notification outbox. Existing college content and accounts were preserved. Password authentication, MDC membership, authenticated submission with a private PDF, account ownership, acknowledgement queue and rejection of guests/other organisations were verified in a rolled-back database transaction. Temporary files were removed and no verification emails were sent.

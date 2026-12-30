@@ -29,3 +29,9 @@ A fresh browser session found:
 Before publishing, a browser run against the real public APIs verified eight gallery cards, the published testimonial, successful event/notification requests, zero JavaScript errors and zero mixed-content failures. The homepage markup outside scripts and HTTPS URL corrections was checked to remain unchanged. Mobile layout was checked at 390px without horizontal overflow. No public forms were submitted.
 
 Verification source: `tests/homepage-live-loading.browser.mjs`. Install Playwright separately or set `PLAYWRIGHT_MODULE` to an existing ESM module, and run from the repository root. The test intercepts only the homepage and new local script; all content API responses come from the real public backend.
+
+## Research service activation
+
+The active Connect backend is `https://conext.in`. Its Research code and migrations were already installed, but the MDC portal had not been initialized. The separate legacy host `app.conext.in` does not serve the Research module. The portal frontend now uses `https://conext.in/api/public/research/`, including the existing Connect login endpoint on that same backend.
+
+Activation backed up the Research tables and environment, initialized the MDC tenant with the four activity categories and three existing research resource links, imported 61 current non-alumni batch labels from Connect, configured private file storage outside the web root and scheduled the notification outbox. Existing college content and accounts were preserved. Password authentication, MDC membership, authenticated submission with a private PDF, account ownership, acknowledgement queue and rejection of guests/other organisations were verified in a rolled-back database transaction. Temporary files were removed and no verification emails were sent.
