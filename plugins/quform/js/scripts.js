@@ -30,7 +30,6 @@ jQuery(document).ready(function($) {
 	$(window).on('load', function () {
 		// Preload images
 		var images = [
-			'quform/images/close.png',
 			'quform/images/success.html',
 			'quform/images/error.html',
 			'quform/images/default-loading.html'

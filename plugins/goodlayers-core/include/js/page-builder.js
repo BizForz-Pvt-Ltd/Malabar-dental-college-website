@@ -1,3 +1,7 @@
+/* Keep pages without inline theme settings functional. */
+window.gdlr_core_pbf = window.gdlr_core_pbf || {
+    admin: "", video: { width: "640", height: "360" }, ajax_url: "#"
+};
 /* start page builder */
 (function($){
 	"use strict";

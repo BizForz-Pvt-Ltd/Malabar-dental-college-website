@@ -4,7 +4,7 @@
   <head>
 <script>
 // GitHub Pages resolves /research to this legacy .html file before the directory.
-if (location.pathname === '/research') {
+if (location.pathname === '/research' || location.pathname === '/research.html') {
   location.replace('/research/' + location.search + location.hash);
 }
 </script>

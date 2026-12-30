@@ -1,5 +1,7 @@
 # Research module verification — 30 December 2026
 
+Current production acceptance is recorded in [LIVE_WEBSITE_AUDIT.md](LIVE_WEBSITE_AUDIT.md). Earlier sections below are chronological verification records; the initial deployment blockers were subsequently resolved.
+
 ## Passed locally
 
 - **31 backend regression tests**, using the existing Django identity/organisation models and a disposable PostgreSQL cluster: tenant isolation, unauthenticated/ungranted access, Django group permissions, published-content permissions, dynamic masters, slug uniqueness, hidden drafts/disabled categories, immutable submission snapshots, consent/Others/closure validation, idempotent retries, payload deduplication, globally unique reference collision recovery, private attachment access and spoofed-file rejection, protected category removal, review history, formula-safe filtered XLSX export, HTML/URL sanitisation, settings validation, image upload, PDF upload/publish/replacement, email queue retry, idempotent seed, rate limiting and PNG/SVG generation.
@@ -9,7 +11,7 @@
 - ESLint on the new Research Management component: **passed**.
 - Public JavaScript and browser test source syntax checks: **passed**.
 - Browser acceptance using installed desktop Chrome and actual disposable APIs: four portal cards; desktop and 390px mobile layouts; no mobile horizontal overflow; conditional Others field; native submission with PDF attachment and success reference; activity deep link; Connect review and status history; policy draft creation, PDF upload, publication and public detail/document links; portal banner image upload and saved public settings. **No browser page errors**.
-- Static navigation inspection: **363 Research links** point directly to `/research`; none of their owning menu items contains a dropdown. Original legacy page bodies and URLs remain in place.
+- Static navigation inspection: **363 Research links** initially pointed directly to `/research` (subsequently corrected to `/research/`); none of their owning menu items contains a dropdown. Original legacy page bodies and URLs remain in place.
 
 The browser acceptance script is `tests/research.browser.mjs`. It requires the disposable backend preview on port 8777 and the Connect Vite application on port 5198, with the documented local API override. Its fixed token belongs only to the temporary preview database. Screenshots in `research-previews/` contain disposable test records, not production submissions.
 
